@@ -1,0 +1,32 @@
+---
+// サイト共通ヘッダー（元：public/index.html の <header>）
+// home=true（トップ）はページ内リンク（#problem）、それ以外はトップへのリンク（/#problem）
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+---
+<!-- Skip Link -->
+<a href="#main" class="sr-only">本文へスキップ</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="container">
+    <nav class="container">
+      <a href={home ? "#" : "/"} class="logo">
+        <i class="fas fa-cogs"></i>
+        tanoshibi-partners
+      </a>
+      <div class="nav-links">
+        <a href={`${prefix}#problem`}>課題</a>
+        <a href={`${prefix}#cases`}>実績</a>
+        <a href={`${prefix}#pricing`}>料金</a>
+        <a href={`${prefix}#process`}>進め方</a>
+        <a href="/blog/">ブログ</a>
+        <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-primary" target="_blank">無料相談</a>
+      </div>
+      <button class="mobile-menu">☰</button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,36 @@
+---
+// 全ページ共通の <head> の中身（文字コード・タイトル・説明・OGP・Font Awesome）
+// og:url / og:image を絶対URLにするかは 09 で決める。今は元のHTMLと同じ値をそのまま出す
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  ogUrl?: string;
+  ogImage?: string;
+}
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  ogUrl,
+  ogImage,
+} = Astro.props;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+
+<!-- OGP Tags -->
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:type" content={ogType}>
+{ogUrl !== undefined && <meta property="og:url" content={ogUrl}>}
+{ogImage !== undefined && <meta property="og:image" content={ogImage}>}
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
