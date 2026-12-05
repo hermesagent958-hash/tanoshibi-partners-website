@@ -1,0 +1,11 @@
+# 本番サーバー（シンレンタルサーバー）の公開フォルダ直下の .htaccess。public/ → dist/ → rsync でそのまま送られる。
+# 【注意】サーバーパネルで設定を変えたら（サーバーキャッシュ設定・常時SSL化など。パネルはサーバー上の .htaccess を直接書き換える）、
+#         このファイルにも同じ内容を反映すること。反映しないと次のデプロイ（rsync --delete）でこのファイルの内容に戻る。
+# - SetEnvIf の2行：パネル「サーバーキャッシュ設定（Xアクセラレータ）」が書き込んだ記述
+# - RewriteEngine 以下の3行：http → https の301転送（常時SSL化）
+# 以下の5行は 2026-12-05 時点のサーバー上の .htaccess そのまま（順番・内容を変えていない）
+SetEnvIf Request_URI "." Ngx_Cache_NoCacheMode=off
+SetEnvIf Request_URI "." Ngx_Cache_StaticMode
+RewriteEngine on
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

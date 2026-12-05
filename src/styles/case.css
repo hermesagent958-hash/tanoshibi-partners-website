@@ -1,4 +1,4 @@
-/* 導入事例ページ用CSS（元：public/cases/toho-technology.html の <style>） */
+/* 導入事例ページ用CSS（元：移植前の静的HTML版の <style>） */
 /* ===== LPと共通のトークン ===== */
 :root {
   --primary: #4f46e5;
