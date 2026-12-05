@@ -2,8 +2,9 @@
 #
 # 動き方（dry-run と本番の切り替え）
 # - main への push（PR のマージ）で自動実行。送り方は下の env.PUSH_DRY_RUN で決まる
-#     'true'  … dry-run（何も書き換えない。送る予定のファイルと消す予定のファイルをログに出すだけ）← 最初はこれ
-#     'false' … 本番（実際に送る・消す）。dry-run のログを確認してから、ここを 'false' にする PR を出して切り替える
+#     'true'  … dry-run（何も書き換えない。送る予定のファイルと消す予定のファイルをログに出すだけ）
+#     'false' … 本番（実際に送る・消す）← 現在はこれ（dry-run の結果を確認したうえで切り替え済み）
+#   本番への自動公開を止めたいときは、ここを 'true' に戻す PR を出してマージする
 # - Actions の画面から手動実行（Run workflow）もできる。チェック「dry_run」は既定でオン
 #     オンのまま … dry-run
 #     オフにする … 本番（PUSH_DRY_RUN の値に関係なく、その回だけ本番で送る）
@@ -34,8 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # main への push で動いたときの送り方。'true' = dry-run、'false' = 本番
-  PUSH_DRY_RUN: 'true'
+  # main への push で動いたときの送り方。'true' = dry-run、'false' = 本番（main へのマージで本番に送られる）
+  PUSH_DRY_RUN: 'false'
 
 jobs:
   deploy:
@@ -112,9 +113,10 @@ jobs:
           chmod 644 "$HOME/.ssh/known_hosts"
 
           # 送る（/script/ はメールフォームなので除外＝消さない）
+          # LogLevel=ERROR … ssh の警告（post-quantum 鍵交換の注意など）を公開ログに出さない。接続エラーは従来どおり出る
           rsync -avz --delete "${dry_run_flag[@]}" \
             --exclude '/script/' \
-            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o LogLevel=ERROR" \
             dist/ "$SSH_USER@$SSH_HOST:$deploy_path/" | tee rsync.log
 
           # 消す予定（消した）ファイルをジョブのサマリーにまとめる（script/・static/ の確認用）
