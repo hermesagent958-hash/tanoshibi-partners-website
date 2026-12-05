@@ -1,0 +1,44 @@
+---
+// ブログ記事ページ（/blog/<slug>/）。<slug> は src/content/blog/<slug>.md のファイル名
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedPosts, formatDate, isoDate, type BlogPost } from '../../../lib/blog';
+import '../../../styles/blog.css';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout
+  title={`${post.data.title}｜tanoshibi-partners`}
+  description={post.data.description}
+  ogTitle={post.data.title}
+  ogType="article"
+>
+  <main id="main" class="blog-main">
+    <article>
+      <div class="post-head">
+        <div class="blog-header">
+          <p class="crumb"><a href="/">トップ</a> ＞ <a href="/blog/">ブログ</a></p>
+          <h1>{post.data.title}</h1>
+          <div class="post-meta">
+            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+            {post.data.draft && <span class="tag draft-badge">下書き</span>}
+            {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </div>
+      </div>
+      <div class="post-body">
+        <Content />
+        <p class="post-back"><a href="/blog/">← ブログ一覧へ</a></p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
