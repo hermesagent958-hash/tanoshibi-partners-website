@@ -1,0 +1,176 @@
+/* ブログ一覧・記事ページ用CSS（色・余白は global.css の変数を使う） */
+.blog-main {
+  padding-top: 72px; /* 固定ヘッダーの高さぶん */
+}
+
+.blog-header {
+  padding: 56px 0 24px;
+}
+
+.blog-header .crumb {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.blog-header .crumb a {
+  color: var(--primary);
+}
+
+.blog-header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  text-align: left;
+}
+
+.post-list {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 0 80px;
+}
+
+.post-card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.post-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow);
+}
+
+.post-card h2 {
+  font-size: 1.25rem;
+  margin: 0.25rem 0 0.5rem;
+  padding-bottom: 0;
+  text-align: left;
+}
+
+.post-card h2::after {
+  display: none;
+}
+
+.post-card p {
+  color: var(--text-light);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bg-accent);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+}
+
+.draft-badge {
+  background: var(--accent);
+  color: #fff;
+}
+
+.post-empty {
+  padding: 0 0 80px;
+  color: var(--text-light);
+}
+
+.post-head {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.post-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  line-height: 1.9;
+}
+
+.post-body h2 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.5rem;
+  text-align: left;
+}
+
+/* global.css の h2 の下線（中央寄せ）を左寄せにする */
+.post-body h2::after {
+  left: 0;
+  transform: none;
+  width: 48px;
+  height: 3px;
+}
+
+.post-body h3 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body pre,
+.post-body blockquote {
+  margin-bottom: 1.25rem;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.5rem;
+}
+
+.post-body a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.post-body code {
+  font-size: 0.9em;
+  background: var(--bg-light);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.post-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.post-body blockquote {
+  border-left: 4px solid var(--primary-light);
+  padding-left: 1rem;
+  color: var(--text-light);
+}
+
+.post-back {
+  margin-top: 3rem;
+}
