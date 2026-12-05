@@ -20,6 +20,14 @@ draft: true
 - `tags`：タグ（1つ以上）
 - `description`：一覧に出す概要
 
+## 画像
+
+記事の画像は `public/static/images/blog/<slug>/` に置き、本文からはルートからのパスで参照します。
+
+```md
+![説明文](/static/images/blog/<slug>/xxx.jpg)
+```
+
 ## コードの例
 
 ```bash
