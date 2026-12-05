@@ -12,7 +12,7 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogType?: 'website' | 'article';
-  ogUrl?: string;
+  /** og:image にする画像のルートからのパス（HeadMeta で絶対URLにする）。canonical・og:url は HeadMeta が自動で出す */
   ogImage?: string;
 }
 const meta = Astro.props;

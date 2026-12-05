@@ -13,20 +13,18 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogType?: 'website' | 'article';
-  ogUrl?: string;
+  /** og:image にする画像のルートからのパス（HeadMeta で絶対URLにする） */
   ogImage?: string;
   /** トップページのとき true（ヘッダー・フッターのリンクをページ内リンクにする） */
   home?: boolean;
 }
 const { home = false, ...meta } = Astro.props;
-// トップは元のHTMLと同じく og:url / og:image を空で出す（値は 09 で決める）
-const ogUrl = meta.ogUrl ?? (home ? '' : undefined);
-const ogImage = meta.ogImage ?? (home ? '' : undefined);
+// canonical・og:url はページのURLから HeadMeta が自動で出す
 ---
 <!doctype html>
 <html lang="ja">
 <head>
-  <HeadMeta {...meta} ogUrl={ogUrl} ogImage={ogImage} />
+  <HeadMeta {...meta} />
   <slot name="head" />
 </head>
 
