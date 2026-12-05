@@ -1,0 +1,134 @@
+# 本番デプロイ：main の内容をビルドして dist/ をシンレンタルサーバーの DEPLOY_PATH へ rsync(SSH) で送る
+#
+# 動き方（dry-run と本番の切り替え）
+# - main への push（PR のマージ）で自動実行。送り方は下の env.PUSH_DRY_RUN で決まる
+#     'true'  … dry-run（何も書き換えない。送る予定のファイルと消す予定のファイルをログに出すだけ）← 最初はこれ
+#     'false' … 本番（実際に送る・消す）。dry-run のログを確認してから、ここを 'false' にする PR を出して切り替える
+# - Actions の画面から手動実行（Run workflow）もできる。チェック「dry_run」は既定でオン
+#     オンのまま … dry-run
+#     オフにする … 本番（PUSH_DRY_RUN の値に関係なく、その回だけ本番で送る）
+# - どちらの場合も、'false' と明示されたとき以外はすべて dry-run になる
+#
+# 安全のための決まり
+# - 外部アクションはコミットSHAで固定、権限は読み取りだけ、pull_request_target は使わない
+# - rsync は外部アクションを使わず run: で直接実行。接続先は KNOWN_HOSTS で検証する
+# - /script/（メールフォーム）は --exclude で守る（--delete でも消えない）
+# - DEPLOY_PATH の外は触らない（空や / のときは止める）
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'dry-run（オン＝確認だけで何も書き換えない／オフ＝本番に送る）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  # main への push で動いたときの送り方。'true' = dry-run、'false' = 本番
+  PUSH_DRY_RUN: 'true'
+
+jobs:
+  deploy:
+    # main 以外のブランチからの手動実行では動かさない
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: rsync dist/ to DEPLOY_PATH
+        shell: bash
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          # 送り方を決める（'false' と明示されたときだけ本番）
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            requested="$INPUT_DRY_RUN"
+          else
+            requested="$PUSH_DRY_RUN"
+          fi
+          if [ "$requested" = "false" ]; then
+            mode="本番"
+            dry_run_flag=()
+          else
+            mode="dry-run"
+            dry_run_flag=(--dry-run)
+          fi
+          echo "モード: $mode（event: $EVENT_NAME）"
+
+          # 設定の確認（空のまま送ると意図しない場所を消しかねないので止める）
+          for name in SSH_PRIVATE_KEY KNOWN_HOSTS SSH_HOST SSH_PORT SSH_USER DEPLOY_PATH; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name が空です（Environment「production」の Secrets を確認）"
+              exit 1
+            fi
+          done
+          deploy_path="${DEPLOY_PATH%/}"
+          case "$deploy_path" in
+            ""|"/"|"~"|"."|*..*)
+              echo "::error::DEPLOY_PATH が不正です（空・/・..を含むパスは不可）"
+              exit 1
+              ;;
+          esac
+          if [ ! -f dist/index.html ]; then
+            echo "::error::dist/index.html がありません（ビルド結果が空のまま送らない）"
+            exit 1
+          fi
+
+          # SSH の準備（Secrets は末尾改行なしで登録されている可能性があるので改行を付けて書き出す）
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+          # 送る（/script/ はメールフォームなので除外＝消さない）
+          rsync -avz --delete "${dry_run_flag[@]}" \
+            --exclude '/script/' \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            dist/ "$SSH_USER@$SSH_HOST:$deploy_path/" | tee rsync.log
+
+          # 消す予定（消した）ファイルをジョブのサマリーにまとめる（script/・static/ の確認用）
+          {
+            echo "## rsync（$mode）"
+            echo
+            echo "削除の行（deleting）:"
+            echo
+            echo '```'
+            grep '^deleting ' rsync.log || echo "（なし）"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: remove SSH key
+        if: always()
+        shell: bash
+        run: rm -f "$HOME/.ssh/deploy_key"
