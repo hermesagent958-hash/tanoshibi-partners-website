@@ -1,0 +1,42 @@
+---
+// サイト共通レイアウト（元：public/index.html の <head>・ヘッダー・フッター・CSS・スクリプト）
+// トップページとブログで使う
+import HeadMeta from '../components/HeadMeta.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import siteScript from '../scripts/site.js?raw';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  ogUrl?: string;
+  ogImage?: string;
+  /** トップページのとき true（ヘッダー・フッターのリンクをページ内リンクにする） */
+  home?: boolean;
+}
+const { home = false, ...meta } = Astro.props;
+// トップは元のHTMLと同じく og:url / og:image を空で出す（値は 09 で決める）
+const ogUrl = meta.ogUrl ?? (home ? '' : undefined);
+const ogImage = meta.ogImage ?? (home ? '' : undefined);
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <HeadMeta {...meta} ogUrl={ogUrl} ogImage={ogImage} />
+  <slot name="head" />
+</head>
+
+<body>
+  <SiteHeader home={home} />
+
+  <slot />
+
+  <SiteFooter home={home} />
+
+  <script is:inline set:html={siteScript}></script>
+</body>
+</html>
