@@ -1,0 +1,36 @@
+---
+// サイト共通フッター（元：public/index.html の <footer>）
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+---
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>サービス</h4>
+        <ul class="footer-links">
+          <li><a href={`${prefix}#cases`}>導入事例</a></li>
+          <li><a href={`${prefix}#pricing`}>料金プラン</a></li>
+          <li><a href={`${prefix}#process`}>導入の流れ</a></li>
+          <li><a href="/blog/">ブログ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>サポート</h4>
+        <ul class="footer-links">
+          <li><a href={`${prefix}#contact`}>お問い合わせ</a></li>
+          <li><a href={`${prefix}#faq`}>よくあるご質問</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; tanoshibi-partners. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

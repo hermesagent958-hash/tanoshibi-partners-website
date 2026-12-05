@@ -1,0 +1,42 @@
+---
+// 全ページ共通の <head> の中身（文字コード・タイトル・説明・canonical・OGP・Font Awesome）
+// canonical と og:url は、そのページの正規URL（astro.config.mjs の site ＋ ページのパス）の絶対URL。
+// og:image はルートからのパス（例：/static/images/cases/toho/card.jpg）を渡すと絶対URLにして出す。渡さなければ出さない
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  /** og:image にする画像のルートからのパス */
+  ogImage?: string;
+}
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  ogImage,
+} = Astro.props;
+
+// build.format: 'preserve' なので /index.html・/blog/index.html のような形で来ることがある。末尾の index.html は落として「/…/」にそろえる
+const pagePath = Astro.url.pathname.replace(/index\.html$/, '');
+const canonicalUrl = new URL(pagePath, Astro.site).href;
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonicalUrl}>
+
+<!-- OGP Tags -->
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonicalUrl}>
+{ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />

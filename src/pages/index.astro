@@ -1,0 +1,504 @@
+---
+// トップページ（元：public/index.html。中身はそのまま移植）
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  home
+  title="tanoshibi-partners 受託開発"
+  description="製造現場の「手が足りない」を丸ごと解決。IoT・AIからクラウド、ダッシュボード、アプリまで一気通貫で開発。1設備20万円から始められる小さく確実なDX実現をサポートします。"
+  ogTitle="完全受託開発｜製造×IoT×AI - 現場に'すぐ効く'仕組みを1設備20万円から"
+  ogDescription="製造現場の「手が足りない」を丸ごと解決。IoT・AIからクラウド、ダッシュボード、アプリまで一気通貫で開発。"
+  ogType="website"
+>
+<main id="main">
+  <!-- ===== Section: Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <div class="badge">
+            <i class="fas fa-hard-hat"></i>
+            現場経験者が開発
+          </div>
+          <div class="badge">
+            <i class="fas fa-eye"></i>
+            まず見える
+          </div>
+          <div class="badge">
+            <i class="fas fa-seedling"></i>
+            小さく始める
+          </div>
+          <div class="badge">
+            <i class="fas fa-heart"></i>
+            現場負担少
+          </div>
+
+        </div>
+
+        <h1>製造現場の課題解決を<br />IoTでお手伝いします。</h1>
+        <p class="lead">
+          IoT・AIからクラウド、ダッシュボード、アプリまで一気通貫で開発します。<br />
+          1設備20万円から始められる、現場に"すぐ効く"仕組みを提供。
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-primary btn-large" target="_blank">
+            <i class="fas fa-calendar-check"></i>
+            Web打合せ（30-45分・無料）
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Problem ===== -->
+  <section id="problem" class="section-light">
+    <div class="container">
+      <h2>こんなお悩みありませんか？</h2>
+      <div class="problem-cards">
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="problem-content">
+            <h4>現場の状況が見えず、トラブル対応が後手に回ってしまう</h4>
+            <p>設備の稼働状況や生産データがリアルタイムで把握できず、問題が発生してから気づくことが多い。</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="problem-content">
+            <h4>DXに興味はあるが、コストが読めず踏み出せない</h4>
+            <p>システム開発の費用や期間が不透明で、投資対効果が見えないため導入に踏み切れない。</p>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="problem-content">
+            <h4>既存設備を止めずに改善したいが、方法がわからない</h4>
+            <p>生産を停止せずにIoT化や改善を進めたいが、適切な方法や技術選択ができない。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: USP ===== -->
+  <section>
+    <div class="container">
+      <h2>私たちの強み</h2>
+      <div class="usp-grid">
+        <div class="usp-item">
+          <div class="usp-icon">
+            <i class="fas fa-industry"></i>
+          </div>
+          <h3>現場を良く知るエンジニアが対応</h3>
+          <p>生産技術経験・エネルギー管理士保有のドメイン知識豊富なエンジニアが対応。現場の経験・運用面で強力なサポートが可能です。</p>
+        </div>
+
+        <div class="usp-item">
+          <div class="usp-icon">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>開発・運用対応力</h3>
+          <p>現職の製造業向けSaaSエンジニアで、顧客導入・保守運用実績豊富な人材が対応します。ITで出来ても現場で運用できるとは限りません。理想ではなく現実目線で伴走させていただきます。</p>
+        </div>
+
+        <div class="usp-item">
+          <div class="usp-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>小さく始めて拡張しやすい</h3>
+          <p>小規模だからこそ柔軟に必要最低限の機能だけを導入し、効果を見ながら段階的に拡張。無駄な投資を避けられます。</p>
+        </div>
+
+        <div class="usp-item">
+          <div class="usp-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h3>現場の負担が少ない</h3>
+          <p>既存設備を活かし、停止させない実装を優先。現場作業への影響を最小限に抑えます。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Cases ===== -->
+  <section id="cases" class="section-alt">
+    <div class="container">
+      <h2>導入/開発実績事例</h2>
+      <div class="cases-grid">
+        <div class="case-card fade-in">
+          <div class="case-image">
+            <img src="static/images/cases/toho/card.jpg" alt="東朋テクノロジー様での社内勉強会の様子" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="case-overlay">
+              <small>第1回 社内勉強会（2026年10月）</small>
+            </div>
+          </div>
+          <div class="case-header">
+            <h3>AIエージェント導入支援</h3>
+            <div class="case-customer">東朋テクノロジー株式会社様</div>
+          </div>
+          <div class="case-content">
+            <div>
+              <p>Claude Code の社内導入を約4か月で伴走。9ツールの比較・選定から、会社が配る統制設定、社内の運用ルールと虎の巻づくり、社内勉強会まで。</p>
+              <ul style="list-style: none; padding: 0; margin: 1rem 0; font-size: 0.9rem; color: var(--text-light);">
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>ツール選定（9ツール比較）</li>
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>統制設定・社内ルールづくり</li>
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>社内勉強会（延べ約110名）</li>
+              </ul>
+              <p><a href="/cases/toho-technology/ai-banso/" style="color: var(--primary); text-decoration: underline;">事例の詳細を見る</a></p>
+            </div>
+            <div class="case-price">要相談</div>
+          </div>
+        </div>
+        <div class="case-card fade-in">
+          <div class="case-image">
+            <!-- <div class="case-image-placeholder">
+              <i class="fas fa-chart-bar"></i>
+            </div> -->
+            <img src="static/images/DX_system.png" alt="DXシステム例" style="width: 80%; height: 100%; object-fit: cover;">
+
+            <div class="case-overlay">
+              <small>リアルタイム監視ダッシュボード</small>
+            </div>
+          </div>
+          <div class="case-header">
+            <h3>設備生産数の可視化</h3>
+            <div class="case-customer">T社様</div>
+          </div>
+          <div class="case-content">
+            <div>
+              <p>1設備のワークの通過をセンシング。ラインの生産台数とサイクルタイムデータを収集。webダッシュボードで見える化</p>
+              <ul style="list-style: none; padding: 0; margin: 1rem 0; font-size: 0.9rem; color: var(--text-light);">
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>生産台数</li>
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>サイクルタイム</li>
+              </ul>
+            </div>
+            <div class="case-price">¥200,000〜</div>
+          </div>
+        </div>
+        <div class="case-card fade-in">
+          <div class="case-image">
+            <div class="case-image-placeholder">
+              <i class="fas fa-camera"></i>
+            </div>
+
+            <div class="case-overlay">
+              <small>AIカメラ：人検知システム</small>
+            </div>
+          </div>
+          <div class="case-header">
+            <h3>AIカメラ：人検知システム</h3>
+            <div class="case-customer">A社様</div>
+          </div>
+          <div class="case-content">
+            <div>
+              <p>カメラ映像をAI処理しライン内の人を検知。人数情報と既存システム連携により異常復旧処理をサポート</p>
+              <ul style="list-style: none; padding: 0; margin: 1rem 0; font-size: 0.9rem; color: var(--text-light);">
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>人物検出</li>
+                <li><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>外部システム連携</li>
+              </ul>
+            </div>
+            <div class="case-price">¥500,000〜</div>
+          </div>
+        </div>
+        <div class="case-card fade-in">
+          <div class="case-image">
+            <!-- <div class="case-image-placeholder"> -->
+              <!-- <i class="fas fa-globe"></i> -->
+              <img src="static/images/Self-checkout.png" alt="セルフレジ/web注文システム" style="width: 100%; height: 100%; object-fit: cover;">
+
+            <!-- </div> -->
+            <div class="case-overlay">
+              <small>セルフレジ/web注文システム</small>
+            </div>
+          </div>
+          <div class="case-header">
+            <h3>セルフレジ/web注文システム</h3>
+            <div class="case-customer">がだんだん株式会社様</div>
+          </div>
+          <div class="case-content">
+            <p>自社システムと連携できるセルフレジ(iOS)およびwebアプリケーションを開発。</p>
+            <p style="margin-top: 1rem;"><a href="https://ghostbento.com/#how-to-use" target="_blank" style="color: var(--primary); text-decoration: underline;">詳細(がだんだん株式会社運営サイトに移動)</a></p>
+            <div class="case-price">要相談</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Services ===== -->
+  <section>
+    <div class="container">
+      <h2>提供サービス</h2>
+      <div class="tech-grid">
+        <div class="tech-category fade-in">
+          <h4>センシング/PLC連携</h4>
+          <div class="tech-list">
+            データ取得（電力・パルス・4-20mA）<br>
+            市販ゲートウェイ/センサ設定<br>
+            機器間API/シリアル連携<br>
+            Modbus/RS-485対応
+          </div>
+        </div>
+
+        <div class="tech-category fade-in">
+          <h4>IoT/Edge開発</h4>
+          <div class="tech-list">
+            Linux環境構築<br>
+            ゲートウェイ実装<br>
+            デバイス制御<br>
+            簡易基板設計/マイコン（PIC等）
+          </div>
+        </div>
+
+        <div class="tech-category fade-in">
+          <h4>クラウド/アプリ開発</h4>
+          <div class="tech-list">
+            フロントエンド（JS/HTML/CSS）<br>
+            バックエンド（Python）<br>
+            iOS（Swift）<br>
+            ダッシュボード（QuickSight等）
+          </div>
+        </div>
+
+        <div class="tech-category fade-in">
+          <h4>データ分析/AI</h4>
+          <div class="tech-list">
+            データ前処理<br>
+            特徴量設計<br>
+            モデル選定/学習<br>
+            評価・運用
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Pricing ===== -->
+  <section id="pricing" class="section-alt">
+    <div class="container">
+      <h2>料金目安</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-title">設備見える化</div>
+          <div class="pricing-price">¥200,000</div>
+          <div class="pricing-unit">〜</div>
+          <ul class="pricing-features">
+            <li>1設備の稼働/停止監視</li>
+            <li>電力・カウント取得</li>
+            <li>基本ダッシュボード</li>
+            <li>IoT機器一式</li>
+            <li>設置・設定サポート</li>
+          </ul>
+          <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-primary" target="_blank">相談する</a>
+        </div>
+
+        <div class="pricing-card fade-in">
+          <div class="pricing-title">AI連携開発</div>
+          <div class="pricing-price">¥400,000</div>
+          <div class="pricing-unit">〜</div>
+          <ul class="pricing-features">
+            <li>画像AI/需要予測/異常検知</li>
+            <li>既存ラインに連携</li>
+            <li>PoC〜小規模本番対応</li>
+            <li>AI連携プログラム</li>
+            <li>運用サポート</li>
+          </ul>
+          <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-accent" target="_blank">相談する</a>
+        </div>
+
+        <div class="pricing-card fade-in">
+          <div class="pricing-title">運用・保守</div>
+          <div class="pricing-price">¥2,000</div>
+          <div class="pricing-unit">〜/月</div>
+          <ul class="pricing-features">
+            <li>LTE通信費用</li>
+            <li>クラウドダッシュボード</li>
+            <li>メール/Slackサポート</li>
+            <li>軽微な設定変更</li>
+            <li>営業日48h以内応答</li>
+          </ul>
+          <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-primary" target="_blank">相談する</a>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 2rem; color: var(--text-light);">
+        ※上記は着手価格の目安です。実際は要件・機器により変動します。<br>
+        ※市販機器・クラウド費は実費。センサ/機器は弊社手配（実費＋調達手数料）。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Section: Process ===== -->
+  <section id="process">
+    <div class="container">
+      <h2>納品までの流れ</h2>
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <div class="timeline-number">1</div>
+          <div class="timeline-content">
+            <h3>Web打合せ（無料）</h3>
+            <p>課題ヒアリング・現状把握・実現方針の素案・概算提示</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-number">2</div>
+          <div class="timeline-content">
+            <h3>要件定義/お見積り</h3>
+            <p>現調代替の資料確認・I/F整理・テック選定・WBS・見積り</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-number">3</div>
+          <div class="timeline-content">
+            <h3>契約→製作</h3>
+            <p>発注後製作着手。納期は応相談</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-number">4</div>
+          <div class="timeline-content">
+            <h3>納品</h3>
+            <p>ご納品。一部現地設置は御社にお願いする場合があります</p>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-number">5</div>
+          <div class="timeline-content">
+            <h3>検収</h3>
+            <p>納品後14日動作確認頂き、要件違反や重大な不具合無き場合、検収</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: FAQ ===== -->
+  <section id="faq" class="section-alt">
+    <div class="container">
+      <h2>よくあるご質問</h2>
+      <div class="faq-container">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>どのような業界に対応していますか？</span>
+          </button>
+          <div class="faq-answer">
+            製造業全般に対応しています。特に自動車部品、電子部品、食品加工、化学・素材などの業界での実績があります。業界固有の要件にも柔軟に対応いたします。
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>最小構成での導入は可能ですか？</span>
+          </button>
+          <div class="faq-answer">
+            はい、1設備からの小さなスタートが可能です。20万円程度から始められる構成をご提案し、効果を確認してから段階的に拡張していくことができます。
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>既存設備を停止せずに導入できますか？</span>
+          </button>
+          <div class="faq-answer">
+            基本的に既存設備を停止させない実装を心がけています。非侵襲でのデータ取得や、設備の空き時間での作業など、現場への影響を最小限に抑えた方法をご提案します。
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>保守・運用サポートはありますか？</span>
+          </button>
+          <div class="faq-answer">
+            はい、月額2,000円〜で保守・運用サポートを提供しています。営業日48時間以内での応答、軽微な設定変更、クラウドインフラの管理などを含みます。
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>セキュリティ対策はどうなっていますか？</span>
+          </button>
+          <div class="faq-answer">
+            暗号化通信、VPN接続、アクセス制御など、標準的なセキュリティ対策を実装します。お客様の社内セキュリティポリシーに合わせた設計も可能です。
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>納期はどの程度かかりますか？</span>
+          </button>
+          <div class="faq-answer">
+            規模により異なりますが、基本的な見える化なら要件定義後1-2ヶ月、AI連携システムなら2-3ヶ月程度が目安です。緊急性がある場合はご相談ください。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Profile ===== -->
+  <section>
+    <div class="container">
+      <h2>プロフィール</h2>
+      <div class="profile-content fade-in">
+        <div class="profile-avatar"><img src="static/images/profile.jpg" alt="代表・エンジニア" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"></div>
+        <h3>代表・エンジニア</h3>
+        <h4 style="margin: 0.5rem 0; color: var(--primary); font-size: 1.25rem;">北村 裕</h4>
+        <p class="lead">製造現場とIT・AIを繋ぎます。</p>
+
+        <div class="experience-list">
+          <div class="experience-item">
+            <h4>三菱電機株式会社 生産技術 9年</h4>
+            <p>自動組立ラインの企画/発注/立上げ、海外導入、ラダー/ビジョン/ロボット/サーボの実務経験</p>
+          </div>
+
+          <div class="experience-item">
+            <h4>スタートアップ外部開発</h4>
+            <p>セルフレジ（iOS/自動釣銭/クレカ）、Web注文アプリ（FE/BE）の開発実績</p>
+          </div>
+
+          <div class="experience-item">
+            <h4>現職：製造現場可視化SaaSエンジニア</h4>
+            <p>FE/QuickSight/データ分析/CO2可視化/AI PoC/通信開発/HWの幅広い技術領域をカバー</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <strong>技術スタック：</strong>
+          JavaScript/HTML/CSS/Python/Swift、Linux、AI/機械学習、基板設計、マイコン制御、エネルギー管理士
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section: Contact ===== -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <h2>お問い合わせ</h2>
+      <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">
+        Web打合せ（30-45分・無料）で実現可否・概算・進め方をご相談ください。
+      </p>
+
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-accent btn-large" target="_blank">
+          <i class="fas fa-paper-plane"></i>
+          お問い合わせフォームへ
+        </a>
+      </div>
+
+    </div>
+  </section>
+</main>
+</BaseLayout>

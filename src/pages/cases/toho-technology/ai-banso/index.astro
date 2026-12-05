@@ -1,0 +1,358 @@
+---
+// 導入事例：東朋テクノロジー様（元：public/cases/toho-technology.html。中身はそのまま移植）
+// URL は /cases/toho-technology/ai-banso/（会社名／案件名。同じ会社の別事例は /cases/toho-technology/<案件名>/ に置く）
+// 旧URL /cases/toho-technology.html は public/cases/toho-technology.html（meta refresh＋canonical）でここへ転送
+// 階層が深くなったので、リンク・画像はルートからのパス（/static/...、/#cases）にしている
+import CaseLayout from '../../../../layouts/CaseLayout.astro';
+---
+<CaseLayout
+  title="東朋テクノロジー様 導入事例｜tanoshibi-partners"
+  description="東朋テクノロジー株式会社様で、AIエージェント（Claude Code）の導入を約4か月支援した事例です。複数ツールの比較・選定、活用方針の策定と統制設定の配布、社内の運用ルールと虎の巻づくり、社内勉強会を担当しました。"
+  ogTitle="東朋テクノロジー様 導入事例｜開発部門へのAIエージェント（Claude Code）導入に伴走"
+  ogDescription="ツール選定から統制設定、社内ルールと虎の巻づくり、社内勉強会までの進め方を、実際の資料とあわせて紹介します。"
+  ogType="article"
+  ogImage="/static/images/cases/toho/card.jpg"
+>
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="case-hero">
+    <div class="container">
+      <p class="crumb"><a href="/#cases">導入/開発実績</a> ＞ 東朋テクノロジー株式会社様</p>
+      <div class="hero-grid">
+        <div>
+          <div class="tags">
+            <span class="tag"><i class="fas fa-robot"></i>AI導入支援</span>
+            <span class="tag"><i class="fas fa-terminal"></i>Claude Code</span>
+          </div>
+          <span class="customer">東朋テクノロジー株式会社様</span>
+          <p class="eyebrow">AIエージェント導入支援</p>
+          <h1>Claude Code を、<br>社内で安全に<wbr>使い始めるまで</h1>
+          <p class="lead">
+            2026年6月〜10月の約4か月、3事業部のソフトウェア開発部門でAIエージェントの導入を支援しました。
+            複数ツールの比較・選定に始まり、活用方針の策定と統制設定の配布、社内の運用ルールと虎の巻づくり、社内勉強会までを担当しています。
+          </p>
+        </div>
+        <figure class="hero-photo">
+          <img src="/static/images/cases/toho/session-1.jpg" width="1800" height="1350"
+               alt="第1回社内勉強会の会場。ノートPCを囲んでClaude Codeの導入作業をしている様子">
+          <figcaption>第1回 社内勉強会の様子（2026年10月）。富田専務と当方（右）。写真は一部加工しています。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 数字 ===== -->
+  <section>
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">約4<small>か月</small></div><div class="label">導入までの期間</div><div class="note">2026年6月キックオフ〜10月</div></div>
+        <div class="stat"><div class="num is-text">複数ツール<small>から選定</small></div><div class="label">同じ観点で比較</div><div class="note">公式ドキュメントの原文を根拠に判定</div></div>
+        <div class="stat"><div class="num">約110<small>名</small></div><div class="label">社内勉強会の参加者</div><div class="note">2回の延べ人数（現地＋Web）</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 概要 ===== -->
+  <section class="section-alt">
+    <div class="container">
+      <h2>プロジェクト概要</h2>
+      <dl class="overview">
+        <div><dt>お客様</dt><dd>東朋テクノロジー株式会社様<br>推進役：富田専務</dd></div>
+        <div><dt>対象</dt><dd>3事業部のソフトウェア開発者（PCソフト・PLC・組込みなど）</dd></div>
+        <div><dt>期間</dt><dd>2026年6月（キックオフ）〜10月</dd></div>
+        <div><dt>導入ツール</dt><dd>Claude Code（Claude Team プラン）。Claude のチャット・Cowork にも同じ方針を適用</dd></div>
+        <div><dt>支援内容</dt><dd>現状把握／ツール調査・選定／統制設定／社内ルールと虎の巻づくり／社内勉強会</dd></div>
+        <div><dt>進め方</dt><dd>定例会は定時後に Web で。勉強会は現地に伺って開催</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== 背景と課題 ===== -->
+  <section>
+    <div class="container">
+      <h2>背景と課題</h2>
+      <p class="sub">キックオフ後にヒアリングしたところ、課題は大きく3つありました。</p>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><i class="fas fa-compass"></i></div>
+          <h4>活用方法のばらつき</h4>
+          <p>生成AIはチャットでの壁打ちが中心で、開発にどう活かすかは各自に委ねられていました。現場からは「何が良いのか分からない」という声もありました。</p>
+        </div>
+        <div class="issue">
+          <div class="ic"><i class="fas fa-hand"></i></div>
+          <h4>AIエージェント特有のリスク</h4>
+          <p>AIエージェントは、PC上のファイルを読み書きし、コマンドも実行します。誤操作によるファイルの削除・上書きや、機密情報の流出への備えが必要でした。</p>
+        </div>
+        <div class="issue">
+          <div class="ic"><i class="fas fa-id-badge"></i></div>
+          <h4>データの学習利用リスク</h4>
+          <p>入力した情報が外部のAIサービス側で学習に使われることへの懸念があり、契約・設定は学習に利用されないものを選ぶのが前提でした。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 進め方 ===== -->
+  <section class="section-alt">
+    <div class="container">
+      <h2>進め方</h2>
+      <p class="sub">約4か月間の全体の流れです。</p>
+      <p class="scroll-hint"><i class="fas fa-arrows-left-right"></i> 表は横にスクロールできます</p>
+      <div class="gantt-wrap" role="img" aria-label="2026年6月にキックオフ。7月に現状把握とツール調査、7月末から8月にツール選定、8月下旬から10月に統制設定と社内ルールづくり、10月に社内勉強会を2回。7月以降は定例会をWebで実施。">
+        <div class="gantt">
+          <div class="g-row g-months">
+            <div class="g-label"></div>
+            <div class="g-track">
+              <span class="g-month" style="left:0%">6月</span>
+              <span class="g-month" style="left:11.51%">7月</span>
+              <span class="g-month" style="left:33.81%">8月</span>
+              <span class="g-month" style="left:56.12%">9月</span>
+              <span class="g-month" style="left:77.7%">10月</span>
+            </div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">キックオフ</div>
+            <div class="g-track"><span class="dot" style="left:2.88%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">現状把握・ツール調査<small>ヒアリング・複数ツール比較</small></div>
+            <div class="g-track"><span class="bar main" style="left:12.23%;width:20.14%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">ツール選定<small>実務で使い比べて決定</small></div>
+            <div class="g-track"><span class="bar main" style="left:32.37%;width:15.83%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">統制設定<small>活用方針の策定と配布</small></div>
+            <div class="g-track"><span class="bar" style="left:48.92%;width:48.2%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">社内ルール・虎の巻<small>利用ガイドラインとして整備</small></div>
+            <div class="g-track"><span class="bar" style="left:49.64%;width:45.32%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">社内勉強会<small>2回</small></div>
+            <div class="g-track"><span class="dot site" style="left:81.29%"></span><span class="dot site" style="left:92.09%"></span></div>
+          </div>
+          <div class="g-row">
+            <div class="g-label">定例会<small>定時後に Web</small></div>
+            <div class="g-track"><span class="dot web small" style="left:17.27%"></span><span class="dot web small" style="left:27.34%"></span><span class="dot web small" style="left:37.41%"></span><span class="dot web small" style="left:47.48%"></span><span class="dot web small" style="left:57.55%"></span><span class="dot web small" style="left:67.63%"></span><span class="dot web small" style="left:77.7%"></span><span class="dot web small" style="left:87.77%"></span><span class="dot web small" style="left:97.84%"></span></div>
+          </div>
+          <div class="g-legend">
+            <span><i class="lg" style="background:var(--primary)"></i>作業期間</span>
+            <span><i class="lg" style="background:#fff;border:2px solid var(--primary)"></i>定例会（Web）</span>
+            <span><i class="lg" style="background:var(--accent)"></i>社内勉強会</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meet3">
+        <div class="meet-point">
+          <div class="ic" style="background:var(--primary)"><i class="fas fa-video"></i></div>
+          <div><h4>定例会は定時後に Web で</h4><p>定例会に加えて、要所の打合せも定時後の Web 会議で行いました。</p></div>
+        </div>
+        <div class="meet-point">
+          <div class="ic" style="background:var(--accent)"><i class="fas fa-location-dot"></i></div>
+          <div><h4>勉強会は現地に伺って</h4><p>勉強会は会場に伺って開催し、Web からも参加できるようにしました。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 各ステップ ===== -->
+  <section style="padding-bottom:0">
+    <div class="container">
+      <h2>取り組み内容と実際の資料</h2>
+      <p class="sub">掲載している資料は実際の納品物の一部で、細かい部分はぼかしてあります。</p>
+
+      <!-- STEP 1 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>1</span></div>
+          <div>
+            <span class="period">7月</span>
+            <h3>現状把握と調査の設計</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>開発言語・バージョン管理・生成AIの利用状況・社内ルールを伺うと、3事業部は組込み・ラダー（PLC）・GUI など開発環境も開発言語も異なり、バージョン管理のやり方も事業部ごとに違っていました。当方も同じような開発環境に触れてきた経験があり、各事業部の仕事を具体的に思い浮かべながらヒアリングを進められました。そのうえで、調査を「モデル（LLM）」と「ハーネス（エージェント本体）」の2階建てで整理しました。比較項目は、調査に入る前にお客様と合意しています。</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="/static/images/cases/toho/slides/items-1.jpg" alt="調査項目のご提案 表紙" loading="lazy"><figcaption>生成AIツール調査 調査項目のご提案</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/items-2.jpg" alt="調査はモデルとハーネスの2階建てで実施" loading="lazy"><figcaption>調査は「モデル」と「ハーネス」の2階建て</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>2</span></div>
+          <div>
+            <span class="period">7月</span>
+            <h3>候補ツールの調査と比較</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>Claude Code、OpenAI Codex、GitHub Copilot、Cursor などの候補ツールを、データの流れ、実行時のガードレール（削除などの危険な操作を止める仕組み）、管理・監査、Windows 環境への適合といった観点で比較しました。すべての判定に、根拠となる公式ドキュメントの原文を添えています。</p>
+          <div class="chips">
+            <span class="chip"><i class="far fa-file-powerpoint"></i>調査報告資料</span>
+            <span class="chip"><i class="far fa-file-excel"></i>根拠原文つきバックデータ</span>
+            <span class="chip"><i class="fas fa-calculator"></i>コスト試算</span>
+          </div>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="/static/images/cases/toho/slides/report-1.jpg" alt="生成AIツール調査 報告資料 表紙" loading="lazy"><figcaption>生成AIツール調査 報告資料</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/report-20.jpg" alt="ハーネスの総合評価マトリクス（候補ツール）" loading="lazy"><figcaption>総合評価マトリクス（候補ツール）</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/report-27.jpg" alt="3案の比較" loading="lazy"><figcaption>3案の比較</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/report-28.jpg" alt="コスト試算" loading="lazy"><figcaption>コスト試算</figcaption></figure>
+        </div>
+        <p class="blur-note"><i class="fas fa-eye-slash"></i>評価内容と金額はぼかしています。</p>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>3</span></div>
+          <div>
+            <span class="period">7月末〜8月</span>
+            <h3>ツール選定 ─ 2段階の絞り込み</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>1段階目では「統制設定を会社から配布できるか」「危険な操作を止める仕組みを会社側で強制できるか」の2点を基準に、候補を2つに絞りました。残った2つは現場のエンジニアに実務で使い比べてもらい、そのうえで1つに決めました。</p>
+        </div>
+        <div class="funnel" role="img" aria-label="複数ツールから2ツール、2ツールからClaude Codeの1ツールに絞り込んだ図">
+          <div class="f-level f-1">
+            <h4><span class="n">複数</span>ツール ─ 調査の対象</h4>
+            <div class="f-tools">
+              <span>Claude Code</span><span>OpenAI Codex</span><span class="out">GitHub Copilot</span><span class="out">Cursor</span><span class="out">GitLab Duo</span><span class="out">など</span>
+            </div>
+          </div>
+          <div class="f-why"><i class="fas fa-filter"></i>統制設定を会社から配布でき、危険な操作の制限を強制できるか</div>
+          <div class="f-level f-2">
+            <h4><span class="n">2</span>ツール ─ 最終候補</h4>
+            <div class="f-tools"><span>Claude Code</span><span>OpenAI Codex</span></div>
+          </div>
+          <div class="f-why"><i class="fas fa-filter"></i>現場での使い比べと、アカウント統制の強さ</div>
+          <div class="f-level f-3">
+            <h4><span class="n">1</span>導入ツール</h4>
+            <div class="f-tools"><span>Claude Code</span></div>
+          </div>
+        </div>
+        <div class="decide">
+          <h4><i class="fas fa-circle-check"></i> Claude Code に決めた理由</h4>
+          <ol>
+            <li>実務で使い比べたソフトウェアエンジニアから、導入を望む声が最も多かった。</li>
+            <li>会社アカウント以外での利用を、会社から配布する設定で制限できる（Codex は調査時点でこの制限が弱かった）。</li>
+          </ol>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="/static/images/cases/toho/slides/guardrail-1.jpg" alt="実行ガードレール：統制とサンドボックスの役割整理" loading="lazy"><figcaption>実行ガードレール：統制とサンドボックスの役割整理</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/codex-2.jpg" alt="Windows版 Codex の設定と統制ガイド" loading="lazy"><figcaption>Windows版 Codex の設定と統制ガイド</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/ccguide-3.jpg" alt="Windows版 Claude Code の設定と統制ガイド" loading="lazy"><figcaption>Windows版 Claude Code の設定と統制ガイド</figcaption></figure>
+        </div>
+        <p class="blur-note"><i class="fas fa-eye-slash"></i>最終候補の2ツールは、どちらも設定・統制の方法まで資料にまとめてから比べています。</p>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>4</span></div>
+          <div>
+            <span class="period">8月〜10月</span>
+            <h3>活用方針の策定と統制設定の配布</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>セキュリティを優先すると実務での使いやすさが損なわれる場面がいくつかありました。まず論点を洗い出し、推進役の富田専務と現場のメンバーを交えたワーキンググループで、どこまで制限するかを議論して決めました。決まった方針に沿って、会社から利用者の PC に設定ファイルを配布し、危険な操作と会社アカウント以外での利用を制限しています。この制限は、利用者側では解除できません。当方で実施したセキュリティテストの結果は、設定内容の解説や導入前のテスト項目とあわせて資料にまとめ、情報システム部門に共有しています。</p>
+          <p>Claude のチャット・Cowork にも、同じ方針で設定を適用しました。</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="/static/images/cases/toho/slides/settings-1.jpg" alt="Claude Code サーバ管理設定 詳細解説 表紙" loading="lazy"><figcaption>Claude Code サーバ管理設定 詳細解説</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/settings-7.jpg" alt="統制に関わる設定の5カテゴリ" loading="lazy"><figcaption>統制に関わる設定の5カテゴリ</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/settings-24.jpg" alt="導入前に実施いただくテスト項目" loading="lazy"><figcaption>導入前に実施いただくテスト項目</figcaption></figure>
+          <figure class="shot"><img src="/static/images/cases/toho/slides/cowork-8.jpg" alt="Claude チャット・Cowork の設定手順 対応表" loading="lazy"><figcaption>Claude チャット・Cowork の設定手順</figcaption></figure>
+        </div>
+        <p class="blur-note"><i class="fas fa-eye-slash"></i>設定内容はぼかしています。</p>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>5</span></div>
+          <div>
+            <span class="period">8月〜10月</span>
+            <h3>社内の運用ルールと虎の巻づくり</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>社員が迷わず使えるよう、社内の運用ルールと現場向けの虎の巻を、1冊の利用ガイドラインにまとめました。虎の巻には、トークン消費の抑え方やサブエージェントの使い分けなど、作成時点で最新の Tips と、実際の案件での活用事例を盛り込んでいます。執筆は東朋テクノロジー様のエンジニアの方々と分担しています。</p>
+        </div>
+        <div class="goal" role="img" aria-label="ゴールは社内の運用ルールと現場の虎の巻。手段として利用ガイドラインにまとめた。">
+          <div class="goal-side">
+            <span class="goal-tag">ゴール</span>
+            <div class="goal-items">
+              <div class="goal-item"><i class="fas fa-scale-balanced"></i><div><b>社内の運用ルール</b><span>使うときに守る決まりごと</span></div></div>
+              <div class="goal-item"><i class="fas fa-book-open"></i><div><b>現場の虎の巻</b><span>仕事で使いこなすための手引き</span></div></div>
+            </div>
+          </div>
+          <div class="goal-arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></div>
+          <div class="goal-means">
+            <span class="goal-tag">手段</span>
+            <b>利用ガイドライン</b>
+            <span>1冊にまとめて配布</span>
+          </div>
+        </div>
+        <div class="thumbs">
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-1.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-4.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-6.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-10.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-13.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-14.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-52.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-57.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-59.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+          <figure class="thumb"><img src="/static/images/cases/toho/slides/guideline-61.jpg" alt="利用ガイドラインのページ（本文はぼかしています）" loading="lazy"></figure>
+        </div>
+        <p class="blur-note"><i class="fas fa-eye-slash"></i>利用ガイドラインの一部です。本文はぼかしています。</p>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step">
+        <div class="step-head">
+          <div class="step-no"><small>STEP</small><span>6</span></div>
+          <div>
+            <span class="period">10月</span>
+            <h3>社内勉強会</h3>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>完成した利用ガイドラインをもとに、社内勉強会を2回開催しました。第1回は参加者と一緒に導入作業まで済ませ、第2回では実務での使い方のコツを紹介しました。</p>
+        </div>
+        <div class="sessions">
+          <div class="session">
+            <div class="when">第1回　導入編</div>
+            <div class="where"><i class="fas fa-location-dot"></i> 現地＋Web</div>
+            <div class="people">約70<small>名</small></div>
+          </div>
+          <div class="session">
+            <div class="when">第2回　Tips 編</div>
+            <div class="people">約40<small>名</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container">
+      <h2>生成AIの社内導入、ご相談ください</h2>
+      <p>ツール選びから統制の設定、ルールづくり、社内教育までご支援しています。<br>どこから手を付けるかは、Web打合せ（30〜45分・無料）で一緒に整理します。</p>
+      <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-accent btn-large" target="_blank"><i class="fas fa-paper-plane"></i>お問い合わせフォームへ</a>
+      <p style="margin-top:1.25rem;font-size:.9rem">料金：要相談</p>
+    </div>
+  </section>
+</main>
+</CaseLayout>

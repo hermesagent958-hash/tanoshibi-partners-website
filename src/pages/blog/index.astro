@@ -1,0 +1,41 @@
+---
+// ブログ一覧（/blog/）。新しい順
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, formatDate, isoDate } from '../../lib/blog';
+import '../../styles/blog.css';
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout
+  title="ブログ｜tanoshibi-partners"
+  description="tanoshibi-partners のブログ。製造×IoT×AI や生成AIの社内導入などの取り組みを紹介します。"
+>
+  <main id="main" class="blog-main">
+    <div class="container">
+      <div class="blog-header">
+        <p class="crumb"><a href="/">トップ</a> ＞ ブログ</p>
+        <h1>ブログ</h1>
+      </div>
+
+      {posts.length === 0 ? (
+        <p class="post-empty">記事はまだありません。</p>
+      ) : (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a class="post-card" href={`/blog/${post.id}/`}>
+                <div class="post-meta">
+                  <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                  {post.data.draft && <span class="tag draft-badge">下書き</span>}
+                  {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+                </div>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </main>
+</BaseLayout>
