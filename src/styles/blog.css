@@ -174,3 +174,194 @@
 .post-back {
   margin-top: 3rem;
 }
+
+/* ===== 記事の画像・動画・表（SO-101記事で追加。他の記事でも使える） ===== */
+
+/* アイキャッチ（frontmatter の image） */
+.post-eyecatch {
+  margin: 0 0 2rem;
+}
+
+.post-eyecatch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* 写真1枚（主役）。説明文は figcaption */
+.post-body figure {
+  margin: 0 0 1.5rem;
+}
+
+.post-body figure img {
+  display: block;
+  width: 100%;
+}
+
+.post-body figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* 縦長の主役写真は幅を抑えて中央に置く（そのままだと縦に長くなりすぎる） */
+.post-body figure.portrait {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 写真の横並び：<div class="photo-row cols-2|cols-3"> の中に figure を並べる */
+.photo-row {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.photo-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo-row figure {
+  margin: 0;
+}
+
+/* 補助写真は高さをそろえて切り抜く（縦横が混ざっても行がそろう） */
+.photo-row.thumbs img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* 縦長と横長を高さをそろえて並べる：<div class="photo-row fit"> の figure に r-3x4 / r-4x3 */
+.photo-row.fit {
+  display: flex;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.photo-row.fit .r-3x4 {
+  flex: 3 1 0;
+}
+
+.photo-row.fit .r-4x3 {
+  flex: 5.333 1 0;
+}
+
+/* 動画（サイトに置いた mp4 を <video> で表示）。<figure class="post-video"> の中に video と figcaption */
+.post-body .post-video {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+}
+
+.post-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+/* 連続する動画は横に並べる */
+.video-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.post-body .video-row .post-video {
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .photo-row.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .video-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 表（global.css に表のスタイルが無いので追加） */
+.post-body table {
+  width: 100%;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.post-body th,
+.post-body td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body th {
+  background: var(--bg-light);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 表の中の長いURLは折り返す（そのままだと表が本文の幅からはみ出す） */
+.post-body td a {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* コードは欧文の等幅フォントにする（日本語フォントだと \ が ¥ に見えるため） */
+.post-body code,
+.post-body pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+
+/* ===== 印刷（PDF）用 ===== */
+@media print {
+  /* 固定ヘッダーが全ページに重ならないよう、先頭にだけ出す */
+  /* global.css の header { position: fixed } より強くするため id で指定 */
+  #header {
+    position: absolute;
+  }
+
+  /* 画像・表・コード・動画をページの境目で切らない */
+  .post-eyecatch,
+  .post-body figure,
+  .photo-row,
+  .post-video,
+  .video-row,
+  .post-body table,
+  .post-body pre,
+  .post-body blockquote,
+  .post-body tr {
+    break-inside: avoid;
+  }
+
+  .post-body h2,
+  .post-body h3 {
+    break-after: avoid;
+  }
+
+  /* 長いコマンドは折り返す（画面では横スクロールだが、印刷では切れてしまう） */
+  .post-body pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .post-body pre,
+  .post-body th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
