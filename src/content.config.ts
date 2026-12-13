@@ -13,6 +13,10 @@ const blog = defineCollection({
     description: z.string().min(1),
     // true の記事は本番ビルドに出さない（`npm run dev` では表示する）
     draft: z.boolean().default(false),
+    // アイキャッチ画像（任意）。ルートからのパス（例：/static/images/blog/<slug>/eyecatch.jpg）。記事の先頭と og:image に使う
+    image: z.string().optional(),
+    // アイキャッチの説明文（img の alt）
+    imageAlt: z.string().optional(),
   }),
 });
 
