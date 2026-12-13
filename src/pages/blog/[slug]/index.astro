@@ -37,7 +37,7 @@ const { Content } = await render(post);
         </div>
         {post.data.image && (
           <figure class="post-eyecatch">
-            <img src={post.data.image} alt={post.data.imageAlt ?? ''}>
+            <img src={post.data.image} alt={post.data.imageAlt ?? ''} width="1200" height="675">
           </figure>
         )}
       </div>

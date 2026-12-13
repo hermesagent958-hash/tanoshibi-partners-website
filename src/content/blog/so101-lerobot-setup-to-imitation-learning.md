@@ -3,7 +3,7 @@ title: "初めてのフィジカルAI：SO-101ロボットアームを組み立�
 date: 2026-12-06
 tags: ["ロボット", "LeRobot", "模倣学習", "フィジカルAI"]
 description: "秋月電子のSO-101 Pro版ロボットアームキットを、Windows＋LeRobotで組み立て・キャリブレーション・テレオペ・データ収集・ACT学習・実機推論まで通しで動かした記録です。コマンドと、つまずいた点を各手順の中に書いています。"
-draft: true
+draft: false
 image: "/static/images/blog/so101-lerobot-setup-to-imitation-learning/eyecatch.jpg"
 imageAlt: "学習したモデルでテープリールをつかんで置くSO-101"
 ---
@@ -14,7 +14,7 @@ imageAlt: "学習したモデルでテープリールをつかんで置くSO-101
 
 この記事では、開封から「学習したモデルが実機で物をつかんで置く」までを1本で書きます。
 
-- 購入先：秋月電子「SO-101 オープンソースロボットアームキット Pro版」（箱の表記は SO-ARM101 Low-Cost AI Arm Servo Motor Kit Pro）
+- 購入先：秋月電子「SO-101 オープンソースロボットアームキット Pro版 ACアダプター付」（箱の表記は SO-ARM101 Low-Cost AI Arm Servo Motor Kit Pro）
 - 中身：リーダー（黒・人が動かす側）とフォロワー（白・ロボット側）の2本分
 
 <div class="photo-row cols-3 thumbs">
@@ -139,7 +139,7 @@ Connect the controller board to the 'gripper' motor only and press enter.
 
 <div class="photo-row fit">
   <figure class="r-3x4"><img src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/06-motor-single-connected.webp" alt="モーター1個をボードにつないだところ" width="1200" height="1600"><figcaption>モーター1個をボードにつないだところ</figcaption></figure>
-  <figure class="r-4x3"><img src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/07-motor-id-stickers.webp" alt="IDシールを貼ったリーダーのモーター（トルクの違う箱が並ぶ）" width="1600" height="1200"><figcaption>IDシールを貼ったリーダーのモーター（トルクの違う箱が並ぶ）</figcaption></figure>
+  <figure class="r-4x3"><img src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/07-motor-id-stickers.webp" alt="IDシールを貼ったリーダーのモーター（ギア比の違う箱が並ぶ）" width="1600" height="1200"><figcaption>IDシールを貼ったリーダーのモーター（ギア比の違う箱が並ぶ）</figcaption></figure>
 </div>
 
 小ネタ：STS3215はコネクタが2つあり、内部でつながっています（数珠つなぎ用）。通信は半二重UARTで、全モーターに送って宛先IDのモーターだけが応答する仕組みです。
@@ -189,7 +189,7 @@ lerobot-teleoperate `
 ConnectionError: Failed to disable torque after 6 tries on 'shoulder_pan' (motor ID 1): Operation timed out ...
 ```
 
-`--robot.max_relative_target=10` で1回に動ける量を制限したら動きました。原因は過負荷か電流不足と見ています（推測）。
+`--robot.max_relative_target=10` で1回に動ける量を制限したら動きました。原因は過負荷か電流不足と見ています。
 
 <figure class="post-video"><video src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-teleop.mp4" poster="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-teleop-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata"></video><figcaption>テレオペ（約20秒）</figcaption></figure>
 
@@ -252,8 +252,6 @@ hf auth login
 $env:HF_USER = "your-hf-name"
 ```
 
-`your-hf-name` は、読む人それぞれ自分の Hugging Face ユーザー名に変えてください。
-
 ```powershell
 lerobot-record `
   --robot.type=so101_follower --robot.port=COM3 --robot.id=my_follower `
@@ -290,7 +288,7 @@ lerobot-record `
 
 方策は ACT（Action Chunking with Transformers）です。LLMと同じトランスフォーマーで、文章の代わりに画像と関節角度を入れ、次の言葉の代わりに次の動きを出します。一度に100コマ（約3.3秒分）の動きをまとめて予測します。
 
-学習はローカルのGPU（RTX 4070 SUPER）で行いました。無料版Colab（T4）は2〜3倍遅く、接続も切れやすいので使いませんでした。
+学習はローカルのGPU（RTX 4070 SUPER）で行いました。無料版Colab（T4）はかなり遅く、接続も切れやすいので使いませんでした。
 
 Windowsでそのまま `lerobot-train` を使うと、開発者モードがOFFの場合は5,000ステップ目のチェックポイント保存で `OSError: [WinError 1314]` が出て止まります。シンボリックリンク `last` を作れないためです。開発者モードをONにすれば避けられますが、私は失敗を無視して続ける小さなラッパー `train_win.py` を作業フォルダに置いて使いました。このラッパーは自分で書いたのではなく、AIに作らせたものです。
 
@@ -327,6 +325,7 @@ python train_win.py `
   --policy.type=act `
   --output_dir=outputs/train/act_so101 `
   --job_name=act_so101 `
+  --save_freq=5000 `
   --policy.device=cuda `
   --policy.repo_id="$env:HF_USER/act_so101_pick_place"
 ```
@@ -344,7 +343,7 @@ python train_win.py `
 | | ステップ | 学習時間 |
 |---|---|---|
 | ループ1 | 20,000 | 約68分 |
-| ループ2 | 100,000 | 約4時間10分 |
+| ループ2 | 100,000 | 約4時間10分（途中の記録からの推定） |
 
 学習中はPCがスリープしないようにしておきます。
 
@@ -368,14 +367,18 @@ lerobot-rollout `
 
 ### 結果
 
-- **ループ1（5エピソード・20,000ステップ）：0/1**。リールの穴にグリッパーの先が入るところまでは行くものの、持ち上げられず上下を繰り返しました。5エピソードでは想定どおりです。
+- **ループ1（5エピソード・20,000ステップ）：1回中0回成功**。リールの穴にグリッパーの先が入るところまでは行くものの、持ち上げられず上下を繰り返しました。5エピソードでは想定どおりです。
 - **ループ2（50エピソード・100,000ステップ）：2回中1回成功**。1回目は約31秒でリールを持ち上げ、36秒で緑のボードに置きました。2回目はつかむ前に空のまま置く動作をして失敗しました。
 
 試行はまだ2回なので成功率と呼べるほどではありませんが、ループ1からははっきり良くなりました。
 
 <div class="video-row">
-<figure class="post-video"><video src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop2.mp4" poster="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop2-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata"></video><figcaption>本番モデルの成功例と失敗例</figcaption></figure>
+<figure class="post-video"><video src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop2.mp4" poster="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop2-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata"></video><figcaption>本番モデルの成功例と失敗例（約1分19秒・2回分をつないだもの）</figcaption></figure>
 <figure class="post-video"><video src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop1.mp4" poster="/static/images/blog/so101-lerobot-setup-to-imitation-learning/so101-inference-loop1-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata"></video><figcaption>ループ1の失敗例（約51秒）</figcaption></figure>
 </div>
 
 ACTは「つかめたか」を判定していません。リールが机に残っている画像を見ると、またつかみに行く動きを出すので、やり直しているように見えます。
+
+## おわりに
+
+SO-101を組み立てて、キャリブレーション・テレオペ・データ収集・ACT学習・実機推論までを一通り動かしました。50エピソードの学習で、2回中1回はリールをつかんで置くところまで来ています。次は、この流れを土台に、はじめに書いた二足歩行・人型ロボットの強化学習に進む予定です。
