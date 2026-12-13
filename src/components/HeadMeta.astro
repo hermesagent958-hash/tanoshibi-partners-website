@@ -1,5 +1,5 @@
 ---
-// 全ページ共通の <head> の中身（文字コード・タイトル・説明・canonical・OGP・Font Awesome）
+// 全ページ共通の <head> の中身（文字コード・タイトル・説明・canonical・ファビコン・OGP・Font Awesome）
 // canonical と og:url は、そのページの正規URL（astro.config.mjs の site ＋ ページのパス）の絶対URL。
 // og:image はルートからのパス（例：/static/images/cases/toho/card.jpg）を渡すと絶対URLにして出す。渡さなければ出さない
 interface Props {
@@ -30,6 +30,11 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonicalUrl}>
+
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <!-- OGP Tags -->
 <meta property="og:title" content={ogTitle}>
