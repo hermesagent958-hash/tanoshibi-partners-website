@@ -31,12 +31,8 @@ section { padding: 56px 0; }
 .work p { font-size: 14px; color: var(--ink-2); flex: 1; }
 .work .more { margin-top: 8px; font-size: 14px; }
 
-/* ===== トップ：最近の記事（仮の一覧。記事カード部品 PostRow に置き換える予定） ===== */
-.recent-list { border-top: 1px solid var(--line); list-style: none; }
-.recent-list li { border-bottom: 1px solid var(--line); }
-.post-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 16px 0; }
-.post-line time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.post-line a { font-weight: 700; }
+/* ===== 最近の記事・ブログ一覧（記事カードの見た目は components/PostRow.astro） ===== */
+.blog-list { padding: 24px 0 56px; }
 .post-empty { color: var(--ink-2); }
 
 /* ===== お仕事の依頼（1行） ===== */

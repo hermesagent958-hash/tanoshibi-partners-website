@@ -1,9 +1,10 @@
 ---
 // トップページ（A案）：ひとこと紹介 → やってきたこと（3枚）→ 最近の記事 → お仕事の依頼はこちら
 // 詳しい紹介・経歴・使っている技術はポートフォリオ（/portfolio/）に置く
-// 「最近の記事」はいまは日付＋タイトルの仮の一覧（記事カード部品 PostRow に置き換える予定）
+// 「最近の記事」は記事カード部品 PostRow（ブログ一覧と同じ見た目）で新しい順に5件
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedPosts, formatDate, isoDate } from '../lib/blog';
+import PostRow from '../components/PostRow.astro';
+import { getPublishedPosts } from '../lib/blog';
 import { CONTACT_URL } from '../lib/site';
 import '../styles/sections.css';
 
@@ -68,13 +69,8 @@ const recentPosts = (await getPublishedPosts()).slice(0, 5);
       {recentPosts.length === 0 ? (
         <p class="post-empty">記事はまだありません。</p>
       ) : (
-        <ul class="recent-list">
-          {recentPosts.map((post) => (
-            <li class="post-line">
-              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            </li>
-          ))}
+        <ul class="post-list">
+          {recentPosts.map((post) => <li><PostRow post={post} /></li>)}
         </ul>
       )}
     </div>
