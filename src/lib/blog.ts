@@ -13,8 +13,9 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** 表示用の日付（例：2026.12.06） */
 export function formatDate(date: Date): string {
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+  return isoDate(date).replaceAll('-', '.');
 }
 
 export function isoDate(date: Date): string {

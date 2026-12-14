@@ -1,8 +1,10 @@
 ---
 // ブログ記事ページ（/blog/<slug>/）。<slug> は src/content/blog/<slug>.md のファイル名
+// 記事の最後（本文の後）に「お仕事の依頼はこちら」の1行を出す。記事の .md には書かない（全記事に共通で出す）
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getPublishedPosts, formatDate, isoDate, type BlogPost } from '../../../lib/blog';
+import { CONTACT_URL } from '../../../lib/site';
 import '../../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -17,7 +19,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <BaseLayout
-  title={`${post.data.title}｜tanoshibi-partners`}
+  title={`${post.data.title}｜Tanoshibi Partners`}
   description={post.data.description}
   ogTitle={post.data.title}
   ogType="article"
@@ -31,7 +33,7 @@ const { Content } = await render(post);
           <h1>{post.data.title}</h1>
           <div class="post-meta">
             <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-            {post.data.draft && <span class="tag draft-badge">下書き</span>}
+            {post.data.draft && <span class="tag is-draft">下書き</span>}
             {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
           </div>
         </div>
@@ -43,6 +45,12 @@ const { Content } = await render(post);
       </div>
       <div class="post-body">
         <Content />
+      </div>
+      <div class="post-foot">
+        <div class="post-request">
+          <p>お仕事の依頼はこちら</p>
+          <a class="more" href={CONTACT_URL} target="_blank" rel="noopener">お問い合わせフォームへ</a>
+        </div>
         <p class="post-back"><a href="/blog/">← ブログ一覧へ</a></p>
       </div>
     </article>

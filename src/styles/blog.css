@@ -1,124 +1,92 @@
-/* ブログ一覧・記事ページ用CSS（色・余白は global.css の変数を使う） */
-.blog-main {
-  padding-top: 72px; /* 固定ヘッダーの高さぶん */
+/* ブログ記事ページ用CSS（A案。色は global.css の変数。一覧の記事カードは components/PostRow.astro） */
+
+/* ===== 記事の頭：パンくず・タイトル・日付とタグ・アイキャッチ ===== */
+.post-head,
+.post-body,
+.post-foot {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .blog-header {
-  padding: 56px 0 24px;
+  padding: 40px 0 24px;
 }
 
-.blog-header .crumb {
-  font-size: 0.9rem;
-  color: var(--text-light);
-  margin-bottom: 0.75rem;
+/* パンくず（トップ・ポートフォリオの .page-head と同じ） */
+.crumb {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
 }
 
-.blog-header .crumb a {
-  color: var(--primary);
+.crumb a {
+  color: var(--muted);
 }
 
 .blog-header h1 {
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
-  text-align: left;
-}
-
-.post-list {
-  list-style: none;
-  display: grid;
-  gap: 1.25rem;
-  padding: 0 0 80px;
-}
-
-.post-card {
-  display: block;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-.post-card:hover {
-  border-color: var(--primary-light);
-  box-shadow: var(--shadow);
-}
-
-.post-card h2 {
-  font-size: 1.25rem;
-  margin: 0.25rem 0 0.5rem;
-  padding-bottom: 0;
-  text-align: left;
-}
-
-.post-card h2::after {
-  display: none;
-}
-
-.post-card p {
-  color: var(--text-light);
+  font-size: 28px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-wrap: pretty;
 }
 
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
   align-items: center;
-  font-size: 0.85rem;
-  color: var(--text-light);
+  gap: 6px 10px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
+/* タグ（記事カード PostRow のタグと同じ見た目） */
 .tag {
   display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background: var(--bg-accent);
-  color: var(--primary-dark);
-  font-size: 0.8rem;
+  padding: 1px 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  white-space: nowrap;
 }
 
-.draft-badge {
-  background: var(--accent);
-  color: #fff;
+.tag.is-draft {
+  background: var(--accent-ink);
+  color: var(--surface);
 }
 
-.post-empty {
-  padding: 0 0 80px;
-  color: var(--text-light);
-}
-
-.post-head {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
+/* ===== 本文 ===== */
 .post-body {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 20px 80px;
   line-height: 1.9;
+  color: var(--ink);
 }
 
 .post-body h2 {
-  font-size: 1.5rem;
-  margin: 2.5rem 0 1rem;
-  padding-bottom: 0.5rem;
-  text-align: left;
-}
-
-/* global.css の h2 の下線（中央寄せ）を左寄せにする */
-.post-body h2::after {
-  left: 0;
-  transform: none;
-  width: 48px;
-  height: 3px;
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 3rem 0 1.25rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
 }
 
 .post-body h3 {
-  font-size: 1.2rem;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 700;
   margin: 2rem 0 0.75rem;
+}
+
+.post-body h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
 }
 
 .post-body p,
@@ -134,45 +102,117 @@
   padding-left: 1.5rem;
 }
 
+.post-body li + li {
+  margin-top: 0.25rem;
+}
+
+/* リンク：global.css の a（文字は紺、下線はセージ）のまま。本文中は下線を少し濃くして見つけやすくする */
 .post-body a {
-  color: var(--primary);
-  text-decoration: underline;
+  color: var(--link);
+  text-decoration-color: var(--accent-ink);
 }
 
 .post-body img {
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: 6px;
 }
 
+/* インラインのコード */
 .post-body code {
   font-size: 0.9em;
-  background: var(--bg-light);
-  padding: 0.1em 0.35em;
+  background: var(--tag-bg);
+  color: var(--ink);
+  padding: 0.1em 0.4em;
   border-radius: 4px;
 }
 
+/* コードブロック：紺の地に明るい文字（Shiki の色付けより優先する） */
 .post-body pre {
   overflow-x: auto;
-  padding: 1rem;
-  border-radius: var(--radius);
-  background: #1f2937;
-  color: #f9fafb;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.7;
+  background: var(--ink) !important;
+  color: var(--page);
 }
 
 .post-body pre code {
   background: none;
+  color: inherit;
   padding: 0;
+  font-size: inherit;
 }
 
 .post-body blockquote {
-  border-left: 4px solid var(--primary-light);
-  padding-left: 1rem;
-  color: var(--text-light);
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 1rem;
+  color: var(--ink-2);
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+/* ===== 記事の最後：お仕事の依頼（1行）・一覧へ戻る ===== */
+.post-foot {
+  padding-bottom: 64px;
+}
+
+.post-request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.post-request p {
+  color: var(--ink-2);
+}
+
+.more {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.more::after {
+  content: " →";
 }
 
 .post-back {
-  margin-top: 3rem;
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .post-head,
+  .post-body,
+  .post-foot {
+    padding: 0 20px;
+  }
+
+  .blog-header {
+    padding: 28px 0 20px;
+  }
+
+  .blog-header h1 {
+    font-size: 22px;
+  }
+
+  .post-body h2 {
+    font-size: 20px;
+  }
+
+  .post-body h3 {
+    font-size: 17px;
+  }
 }
 
 /* ===== 記事の画像・動画・表（SO-101記事で追加。他の記事でも使える） ===== */
@@ -186,7 +226,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: 6px;
 }
 
 /* 写真1枚（主役）。説明文は figcaption */
@@ -203,7 +243,7 @@
   margin-top: 0.4rem;
   font-size: 0.85rem;
   line-height: 1.6;
-  color: var(--text-light);
+  color: var(--muted);
   text-align: center;
 }
 
@@ -265,7 +305,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: #000;
 }
 
@@ -304,15 +344,41 @@
 .post-body th,
 .post-body td {
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
+.post-body td {
+  background: var(--surface);
+}
+
 .post-body th {
-  background: var(--bg-light);
+  background: var(--band);
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* スマホ：見出しセルも折り返し、それでも入らない表は表の中だけ横にスクロールする（ページ全体を横に広げない） */
+@media (max-width: 720px) {
+  .post-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+
+  /* 「1/345」「ST-3215-C047」などを途中で折り返さない（入らない分は表の中で横スクロール） */
+  .post-body th,
+  .post-body td {
+    padding: 0.4rem 0.5rem;
+    overflow-wrap: normal;
+  }
+
+  .post-body th {
+    white-space: normal;
+    min-width: 3em;
+  }
 }
 
 /* 表の中の長いURLは折り返す（そのままだと表が本文の幅からはみ出す） */
@@ -329,12 +395,6 @@
 
 /* ===== 印刷（PDF）用 ===== */
 @media print {
-  /* 固定ヘッダーが全ページに重ならないよう、先頭にだけ出す */
-  /* global.css の header { position: fixed } より強くするため id で指定 */
-  #header {
-    position: absolute;
-  }
-
   /* 画像・表・コード・動画をページの境目で切らない */
   .post-eyecatch,
   .post-body figure,

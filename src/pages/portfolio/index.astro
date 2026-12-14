@@ -1,0 +1,128 @@
+---
+// ポートフォリオ（/portfolio/）：プロフィール → やってきたこと → 経歴 → 使っている技術 → お問い合わせ
+// 並び・文言はモック（a/portfolio/index.html）どおり。経歴・実績の文章は旧トップ（LP）のプロフィール・導入/開発実績事例から移した
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTACT_URL } from '../../lib/site';
+import '../../styles/sections.css';
+
+const so101Url = '/blog/so101-lerobot-setup-to-imitation-learning/';
+const tohoUrl = '/cases/toho-technology/ai-banso/';
+---
+<BaseLayout
+  title="ポートフォリオ｜Tanoshibi Partners"
+  description="北村 裕（Tanoshibi Partners）のポートフォリオです。ロボットアームの模倣学習、AIエージェントの導入支援、セルフレジ・Web注文システムの開発などのやってきたこと、経歴、使っている技術をまとめています。"
+  ogImage="/static/images/blog/so101-lerobot-setup-to-imitation-learning/eyecatch.jpg"
+>
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <p class="crumb"><a href="/">トップ</a> ＞ ポートフォリオ</p>
+      <h1>ポートフォリオ</h1>
+      <p class="lead">やってきたこと・経歴・使っている技術を1ページにまとめています。</p>
+    </div>
+  </div>
+
+  <section class="sub-sec">
+    <div class="container">
+      <div class="profile">
+        <img class="avatar" src="/static/images/portfolio/profile.jpg" alt="北村 裕" width="120" height="120">
+        <div>
+          <p class="profile-name">北村 裕<small>Tanoshibi Partners</small></p>
+          <p>製造現場とIT・AIを繋ぎます。ロボットアームや生成AIの活用を試して、その記録を書いています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-sec">
+    <div class="container">
+      <h2>やってきたこと</h2>
+
+      <article class="project">
+        <img class="thumb" src="/static/images/blog/so101-lerobot-setup-to-imitation-learning/eyecatch.jpg" alt="学習したモデルでテープリールをつかむSO-101" width="1200" height="675">
+        <div>
+          <span class="kicker">ロボット</span>
+          <h3>SO-101 ロボットアームの模倣学習</h3>
+          <p>秋月電子のSO-101 Pro版キットを組み立て、Windows＋LeRobotでキャリブレーション・テレオペ・データ収集・ACT学習・実機推論まで通しで動かしました。</p>
+          <div class="links"><a class="more" href={so101Url}>記事を読む</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="thumb" src="/static/images/cases/toho/card.jpg" alt="東朋テクノロジー様での社内勉強会の様子" width="900" height="504">
+        <div>
+          <span class="kicker">AI活用支援</span>
+          <h3>AIエージェント導入支援（東朋テクノロジー株式会社様）</h3>
+          <p>Claude Code の社内導入を約4か月で伴走。9ツールの比較・選定から、会社が配る統制設定、社内の運用ルールと虎の巻づくり、社内勉強会まで。</p>
+          <ul class="checks">
+            <li>ツール選定（9ツール比較）</li>
+            <li>統制設定・社内ルールづくり</li>
+            <li>社内勉強会（延べ約110名）</li>
+          </ul>
+          <div class="links"><a class="more" href={tohoUrl}>事例の詳細を見る</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="thumb" src="/static/images/portfolio/self-checkout.jpg" alt="セルフレジでレシートを受け取る様子" width="422" height="260">
+        <div>
+          <span class="kicker">アプリ開発</span>
+          <h3>セルフレジ／Web注文システム（がだんだん株式会社様）</h3>
+          <p>自社システムと連携できるセルフレジ（iOS）とWebアプリケーションを開発しました。</p>
+          <ul class="checks">
+            <li>セルフレジ（iOS／自動釣銭／クレカ）</li>
+            <li>Web注文アプリ（フロントエンド／バックエンド）</li>
+          </ul>
+          <div class="links"><a class="more" href="https://ghostbento.com/#how-to-use" target="_blank" rel="noopener">詳細（がだんだん株式会社の運営サイト）</a></div>
+        </div>
+      </article>
+
+      <div class="others">
+        <h3>そのほかの開発</h3>
+        <div class="other">
+          <img class="thumb" src="/static/images/portfolio/dx-system.jpg" alt="リアルタイム監視ダッシュボード" width="720" height="480">
+          <strong>設備生産数の可視化</strong><span class="who">T社様</span>
+          <p>1設備のワークの通過をセンシング。ラインの生産台数とサイクルタイムを集め、Webダッシュボードで見える化。</p>
+        </div>
+        <div class="other">
+          <div class="thumb ph">（画像なし）</div>
+          <strong>AIカメラ：人検知システム</strong><span class="who">A社様</span>
+          <p>カメラ映像をAI処理してライン内の人を検知。人数情報と既存システムの連携で異常復旧をサポート。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-sec">
+    <div class="container">
+      <h2>経歴</h2>
+      <ol class="career">
+        <li><h3>三菱電機株式会社 生産技術 9年</h3><p>自動組立ラインの企画／発注／立上げ、海外導入、ラダー／ビジョン／ロボット／サーボの実務経験</p></li>
+        <li><h3>スタートアップ外部開発</h3><p>セルフレジ（iOS／自動釣銭／クレカ）、Web注文アプリ（FE／BE）の開発実績</p></li>
+        <li><h3>現職：製造現場可視化SaaSエンジニア</h3><p>FE／QuickSight／データ分析／CO2可視化／AI PoC／通信開発／HWの幅広い技術領域をカバー</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sub-sec">
+    <div class="container">
+      <h2>使っている技術</h2>
+      <dl class="skills">
+        <dt>言語</dt><dd><span class="chip">JavaScript / HTML / CSS</span><span class="chip">Python</span><span class="chip">Swift</span></dd>
+        <dt>Web・アプリ</dt><dd><span class="chip">フロントエンド</span><span class="chip">バックエンド（Python）</span><span class="chip">iOS</span><span class="chip">ダッシュボード（QuickSight 等）</span></dd>
+        <dt>製造・IoT</dt><dd><span class="chip">センシング（電力・パルス・4-20mA）</span><span class="chip">PLC連携</span><span class="chip">Modbus / RS-485</span><span class="chip">Linux ゲートウェイ</span><span class="chip">基板設計・マイコン（PIC 等）</span></dd>
+        <dt>データ・AI</dt><dd><span class="chip">データ前処理・特徴量設計</span><span class="chip">モデル選定・学習・評価</span><a class="chip" href={tohoUrl}>Claude Code</a></dd>
+        <dt>ロボット</dt><dd><a class="chip" href={so101Url}>LeRobot</a><a class="chip" href={so101Url}>SO-101</a><span class="chip">ラダー／ビジョン／サーボ</span></dd>
+        <dt>資格</dt><dd><span class="chip">エネルギー管理士</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="request-line">
+    <div class="container"><div>
+      <p>お仕事のご相談は、お問い合わせフォームからお送りください。</p>
+      <a class="more" href={CONTACT_URL} target="_blank" rel="noopener">お問い合わせフォームへ</a>
+    </div></div>
+  </section>
+</main>
+</BaseLayout>

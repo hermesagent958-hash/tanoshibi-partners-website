@@ -1,32 +1,21 @@
 ---
-// サイト共通ヘッダー（元：public/index.html の <header>）
-// home=true（トップ）はページ内リンク（#problem）、それ以外はトップへのリンク（/#problem）
-interface Props {
-  home?: boolean;
-}
-const { home = false } = Astro.props;
-const prefix = home ? '' : '/';
----
-<!-- Skip Link -->
-<a href="#main" class="sr-only">本文へスキップ</a>
+// サイト共通ヘッダー（全ページ）。ロゴ（会社ロゴのマーク）＋ ブログ／ポートフォリオ／お問い合わせ
+// いま開いているページのメニューに aria-current="page" を付ける（下線で現在地を出す）
+import { CONTACT_URL } from '../lib/site';
 
-<!-- Header -->
-<header id="header">
+const path = Astro.url.pathname;
+const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
+---
+<a href="#main" class="sr-only">本文へスキップ</a>
+<header class="site-header">
   <div class="container">
-    <nav class="container">
-      <a href={home ? "#" : "/"} class="logo">
-        <i class="fas fa-cogs"></i>
-        tanoshibi-partners
-      </a>
-      <div class="nav-links">
-        <a href={`${prefix}#problem`}>課題</a>
-        <a href={`${prefix}#cases`}>実績</a>
-        <a href={`${prefix}#pricing`}>料金</a>
-        <a href={`${prefix}#process`}>進め方</a>
-        <a href="/blog/">ブログ</a>
-        <a href="https://tanoshibi-partners.com/script/mailform/contact/" class="btn btn-primary" target="_blank">無料相談</a>
-      </div>
-      <button class="mobile-menu">☰</button>
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">Tanoshibi Partners</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="/blog/" aria-current={current('/blog/')}>ブログ</a></li>
+        <li><a href="/portfolio/" aria-current={current('/portfolio/')}>ポートフォリオ</a></li>
+        <li><a href={CONTACT_URL} target="_blank" rel="noopener">お問い合わせ</a></li>
+      </ul>
     </nav>
   </div>
 </header>
