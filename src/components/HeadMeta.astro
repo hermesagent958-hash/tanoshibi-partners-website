@@ -1,5 +1,6 @@
 ---
-// 全ページ共通の <head> の中身（文字コード・タイトル・説明・canonical・ファビコン・OGP・Font Awesome）
+// 全ページ共通の <head> の中身（文字コード・タイトル・説明・canonical・ファビコン・OGP・フォント）
+// Font Awesome はアイコンを使う事例ページだけが読む（BaseLayout の slot="head" で渡す）
 // canonical と og:url は、そのページの正規URL（astro.config.mjs の site ＋ ページのパス）の絶対URL。
 // og:image はルートからのパス（例：/static/images/cases/toho/card.jpg）を渡すと絶対URLにして出す。渡さなければ出さない
 interface Props {
@@ -43,5 +44,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 <meta property="og:url" content={canonicalUrl}>
 {ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- フォント（全ページ Noto Sans JP。800 は事例ページの数字で使う） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">

@@ -1,8 +1,4 @@
 /* ブログ一覧・記事ページ用CSS（色・余白は global.css の変数を使う） */
-.blog-main {
-  padding-top: 72px; /* 固定ヘッダーの高さぶん */
-}
-
 .blog-header {
   padding: 56px 0 24px;
 }
@@ -329,12 +325,6 @@
 
 /* ===== 印刷（PDF）用 ===== */
 @media print {
-  /* 固定ヘッダーが全ページに重ならないよう、先頭にだけ出す */
-  /* global.css の header { position: fixed } より強くするため id で指定 */
-  #header {
-    position: absolute;
-  }
-
   /* 画像・表・コード・動画をページの境目で切らない */
   .post-eyecatch,
   .post-body figure,
