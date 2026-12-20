@@ -4,6 +4,8 @@ date: 2026-12-20
 tags: ["AIエージェント", "音声AI", "ずんだもん", "Hermes Agent"]
 description: "ずんだもんと電話のように話しながら仕事を頼めるAI秘書を自作した記録です。Pipecat・Whisper・VOICEVOX と自分専用のAIエージェントでつなぎ、言い終わりの判定、誤認識を捨てる工夫、話をさえぎらない完了報告、Tailscale で iPhone から使う守り方を数字つきで書きます。"
 draft: false
+image: "/static/images/blog/zundamon-voice-ai-secretary/eyecatch.jpg"
+imageAlt: "ずんだもん窓口で通話中の画面。左がずんだもんとの会話、右が裏で働くキャラクターのオフィス"
 ---
 
 ずんだもんと電話のように話しながら、仕事を頼めるAI秘書を自作しました。声で「これ調べておいて」と頼むと、ずんだもんが「わかったのだ」と受けて、裏でAIエージェントが作業します。終わったら、話の切れ目を待って結果を声で教えてくれます。PC のブラウザでも、外出先の iPhone からも使えます。
