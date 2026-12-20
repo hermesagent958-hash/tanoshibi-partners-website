@@ -388,12 +388,12 @@ bp_run3 の報酬は最後に 34.49 まで上がっています。ただし、�
 
 <figure class="post-video" style="max-width: none"><video controls playsinline preload="metadata" poster="/static/images/blog/mujoco-playground-bipedal-walking-rl/reward-compare-walk-poster.webp" width="1920" height="480"><source src="/static/images/blog/mujoco-playground-bipedal-walking-rl/reward-compare-walk.mp4" type="video/mp4"></video><figcaption>左から bp_run1・bp_run2・bp_run3。前に 1.0 m/s の指令で、正面から映したもの（20秒）</figcaption></figure>
 
-【記入：bp_run3 の動画を見て、跳ねたか・歩き方がどう変わったか（1〜2文）】
+bp_run3 では、両足がそろって地面から離れる瞬間が何度も出て、小さく跳ねながら前に進む歩き方に変わりました。跳ぶ高さはわずかで、踏み切りも片足が少し先に離れることが多く、両足をそろえた大きなジャンプにはなりませんでした。
 
 ## おわりに
 
 公式のノートブックを動かすところから始めて、四足 Go1 を Colab で、二足 Berkeley Humanoid を自分の PC で学習し、報酬を変えて歩き方を比べるところまで進めました。RTX 4070 SUPER では、二足の学習1回が約27分で終わるので、報酬を変えて何度も試せます。
 
-一方で、報酬を足しても、ねらった動き（跳ねる）がすぐに出るわけではありませんでした。合計の報酬の値だけを見ず、動画で確かめることが大事だと分かりました。
+一方で、報酬を足しても、ねらった動き（跳ねる）がすぐに出るわけではありませんでした。0.3 に下げて学習し直した bp_run2 では歩き方がほとんど変わらず、値を上げて上向きの速さの報酬も足した bp_run3 で、ようやく小さく跳ねる動きが出ました。合計の報酬の値だけを見ず、動画で確かめることが大事だと分かりました。
 
 次は、XGO-Duck の実機を組み立てて、公式の学習済みモデルで歩かせます。
