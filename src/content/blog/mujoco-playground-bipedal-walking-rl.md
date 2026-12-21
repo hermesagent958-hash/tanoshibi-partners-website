@@ -16,7 +16,7 @@ imageAlt: "シミュレーションで歩く四足ロボット Go1（左）と�
 - 次に自分の PC（WSL2＋RTX 4070 SUPER）に場所を移し、二足ロボット Berkeley Humanoid の歩行を学習しました
 - 最後に、報酬（ロボットに何をほめるか）を変えて学習し直し、歩き方がどう変わるかを比べました
 
-学習のアルゴリズムは、どれも PPO（Proximal Policy Optimization）です。XGO-Duck の公式の歩行モデルも PPO で学習されています（[xgoduck_rl](https://github.com/LuwuDynamics/xgoduck_rl)）。
+学習のアルゴリズムは、どれも PPO（Proximal Policy Optimization）です。調べてみると、PPO は強化学習の手法のひとつで、ロボットが試しに動いてみて、報酬が多かった（ほめられた）動きを少しずつ増やしていくものらしいです。1回の学習で動き方を大きく変えすぎないように抑えるのが特徴で、そのぶん学習が安定しやすいようです。XGO-Duck の公式の歩行モデルも PPO で学習されています（[xgoduck_rl](https://github.com/LuwuDynamics/xgoduck_rl)）。
 
 <figure class="post-video"><video controls playsinline preload="metadata" poster="/static/images/blog/mujoco-playground-bipedal-walking-rl/bipedal-walk-poster.webp" width="640" height="480"><source src="/static/images/blog/mujoco-playground-bipedal-walking-rl/bipedal-walk.mp4" type="video/mp4"></video><figcaption>自分の PC で学習した二足ロボットの歩行（20秒）。前に 1.0 m/s で進むように指令しています</figcaption></figure>
 
@@ -258,7 +258,11 @@ if __name__ == "__main__":
 
 ### 学習（bp_train.py）
 
-PPO の設定は、この環境用に公式が調整した値をそのまま使います。主な値は、合計1.5億ステップ、同時に動かすロボット 8192 体、途中の評価15回、学習率 0.0003、割引率 0.97 です。方策と価値関数は、どちらも隠れ層 512→256→128 のネットワークです。
+PPO の設定は、自分では値を決めず、公式のプログラムと初期値（既定の設定）をそのまま使いました。主な値は、合計1.5億ステップ、同時に動かすロボット 8192 体、学習率 0.0003、割引率 0.97 です。
+
+調べてみると、学習率は、1回の学習でネットワークの中身（重み）をどれくらい大きく書き換えるか、という歩幅のような値らしいです。大きいと早く覚えるかわりに行き過ぎて不安定になりやすく、小さいと安定するかわりに時間がかかるようです。0.0003 は、少しずつ直していく小さめの値ということになります。
+
+割引率は、先の未来にもらえる報酬を、今の報酬と比べてどれくらい大事に見るかを決める値らしいです。1 に近いほど遠い先の報酬まで大事にし、小さいほど目の前の報酬を重く見るようです。この環境は 0.02 秒ごとに1ステップ進むので、0.97 だと1ステップ先の報酬は 0.97 倍、2ステップ先は 0.97×0.97 倍と少しずつ軽くなり、0.5 秒ほど先の報酬は半分くらいの重さで数える計算になります。
 
 ```python
 # bp_train.py : PPOで学習し、進捗CSVと学習済みパラメータを保存する
@@ -368,7 +372,9 @@ for i in range(env_cfg.episode_length):
     rollout.append(state)
 ```
 
-20秒の最後まで転ばずに、上体を立てたまま左右の足を交互に上げて前に進みました（記事の最初の動画）。膝を曲げた低い姿勢で、歩幅は小さく、ときどきヨチヨチした小刻みな足運びになります。
+20秒の最後まで転ばずに、上体を立てたまま左右の足を交互に上げて前に進みました（下の動画。記事の最初と同じものです）。膝を曲げた低い姿勢で、歩幅は小さく、ときどきヨチヨチした小刻みな足運びになります。
+
+<figure class="post-video"><video controls playsinline preload="metadata" poster="/static/images/blog/mujoco-playground-bipedal-walking-rl/bipedal-walk-poster.webp" width="640" height="480"><source src="/static/images/blog/mujoco-playground-bipedal-walking-rl/bipedal-walk.mp4" type="video/mp4"></video><figcaption>自分の PC で学習した二足ロボットの歩行（20秒）。前に 1.0 m/s で進むように指令しています</figcaption></figure>
 
 ## 報酬を変えて、歩き方を比べる
 
