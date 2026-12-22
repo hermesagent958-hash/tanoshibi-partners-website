@@ -13,7 +13,7 @@ imageAlt: "木の床の上を歩く、組み立てたばかりの二足ロボッ
 [前回の記事](/blog/mujoco-playground-bipedal-walking-rl/)では、シミュレーションの中で「強化学習で二足ロボットを歩かせる」流れを一通り試しました。今回はいよいよ実機です。小型の二足ロボット「XGO-Duck」のキットを組み立て、メーカーが公開している学習済みの歩行モデルをそのまま使って、床の上を歩かせるところまで進めました。
 
 - キットが届いてから、ソフトのセットアップ、サーボの ID 設定、組み立て、校正まで
-- 公式の学習済みモデルで歩かせた結果（歩く・転んで起き上がる・起き上がれない）
+- 公式の学習済みモデルで歩かせた結果（歩く・前回り・起き上がれない）
 - 途中でつまずいた点（首のサーボを逆向きに付けた、電池ホルダーのねじが効かない、など）
 
 自分で学習したモデルを実機に載せるのは、次の記事で書きます。
@@ -123,7 +123,7 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 ### つまずいた点：ケーブルの長さの区別がつかない
 
-組み立てガイドは、サーボどうしをつなぐ短いケーブルと、拡張ボードへつなぐ15cmのケーブル3本を書き分けています。商品ページの仕様でも 8cm ×12、15cm ×3 です。ところが、届いたケーブルは見た目ではほとんど区別がつかず、全部15cm のように見えました（実際の長さは要確認）。
+組み立てガイドは、サーボどうしをつなぐ短いケーブルと、拡張ボードへつなぐ15cmのケーブル3本を書き分けています。商品ページの仕様でも 8cm ×12、15cm ×3 です。ところが、届いたケーブルを実際に測ると、全部15cm でした。
 
 ### つまずいた点：頭の配線
 
@@ -135,12 +135,14 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 ### つまずいた点：電池ホルダーのねじが効かない
 
-電池ホルダー（紫の3Dプリント部品）に基板を留めるねじ3か所のうち、1か所はねじを受ける土台が無く、1か所は締める途中で空回りしました。いまは結束バンドで基板のケースを胴体に巻き付けて留めています（暫定の対処）。公開されている公式の3Dモデルでも、ねじ穴の1つは土台が無い形のようです（要確認）。
+電池ホルダー（紫の3Dプリント部品）に基板を留めるねじ穴は2つありますが、そのうち1つが3Dプリントの印刷不良で欠けていました。公開されている公式の3Dモデルと見比べると、本来はこの位置にもねじ穴があります。3Dプリント部品の印刷品質は、あまり良くありませんでした。いまは結束バンドで基板のケースを胴体に巻き付けて留めています（暫定の対処）。
 
 <div class="photo-row cols-2">
-  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06-battery-holder.webp" alt="紫の電池ホルダー。基板を留めるねじ穴がある" width="1200" height="1600"><figcaption>電池ホルダー。ここに基板を留める</figcaption></figure>
-  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/07-zip-tie.webp" alt="白い基板ケースを結束バンドで胴体に巻き付けて留めたところ" width="1200" height="1600"><figcaption>結束バンドで留めた暫定の対処</figcaption></figure>
+  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06-battery-holder.webp" alt="紫の電池ホルダーの左上。赤丸のねじ穴のまわりが印刷不良で欠け、糸のような樹脂が残っている" width="1200" height="900"><figcaption>届いた電池ホルダー。左上のねじ穴（赤丸）が印刷不良で欠けている</figcaption></figure>
+  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06b-battery-holder-official-model.webp" alt="公式の3Dモデルの電池ホルダーを、写真と同じ向きで描いた図。左上のねじ穴に赤丸" width="1200" height="900"><figcaption>公式の3Dモデル（本来の形）。左上にもねじ穴がある<br>出典：Luwu Dynamics <a href="https://github.com/LuwuDynamics/xgoduck_hardware">xgoduck_hardware</a> の V5_AUDIO_VIDEO_BATTERY.stl を描画し、赤丸を追記（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>）</figcaption></figure>
 </div>
+
+<figure class="portrait" style="max-width: 320px"><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/07-zip-tie.webp" alt="白い基板ケースを結束バンドで胴体に巻き付けて留めたところ" width="1200" height="1600"><figcaption>結束バンドで留めた暫定の対処</figcaption></figure>
 
 ## 校正（キャリブレーション）
 
@@ -185,9 +187,9 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 校正が終わったら、USB-C を外して平らな床に置き、歩かせます。操作には販売店の iPhone アプリ「Dragon Robot」を使いました。緑の「歩行」を押すと立ち上がり、左のスティックで前後・横、右のスティックで旋回とうなずき、右上の赤いボタンで力が抜けます（[Dragon Robot サポート](https://robotic.dragon.biz/apps/draduck-remote/support/)）。ブラウザの画面からも、キーボードの W/S（前後）、A/D（横）、Q/E（向き）で動かせます。
 
-<figure class="post-video"><video controls playsinline preload="metadata" poster="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk-poster.webp" width="960" height="540"><source src="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk.mp4" type="video/mp4"></video><figcaption>公式の学習済みモデルで歩く XGO-Duck（76秒）。途中で一度ひっくり返り、自分で起き上がります</figcaption></figure>
+<figure class="post-video"><video controls playsinline preload="metadata" poster="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk-poster.webp" width="960" height="540"><source src="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk.mp4" type="video/mp4"></video><figcaption>公式の学習済みモデルで歩く XGO-Duck（76秒）。43秒ごろに「前回り」の動作をしています</figcaption></figure>
 
-前後に歩き、向きを変えながら床を歩き回りました。43秒ごろに一度ひっくり返りましたが、手を貸さなくても自分で起き上がって、また歩き出しました。これが Roulade のような決まった動きなのか、ただ転んだだけなのかは、映像からは分かりません（要確認）。51秒ごろには手で頭を押していますが、倒れずに踏ん張っています。最後はしゃがんで止まりました。
+前後に歩き、向きを変えながら床を歩き回りました。43秒ごろにひっくり返ったように見えるのは、転んだのではなく、XGO-Duck に入っている「前回り」の動作を実行しただけです。51秒ごろには手で頭を押していますが、倒れずに踏ん張っています。最後はしゃがんで止まりました。
 
 <figure class="post-video" style="max-width: 360px"><video controls playsinline preload="metadata" poster="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk-straight-poster.webp" width="540" height="960"><source src="/static/images/blog/xgoduck-assembly-official-policy-walking/official-walk-straight.mp4" type="video/mp4"></video><figcaption>カメラに向かってまっすぐ歩かせたところ（12秒）。だんだん右にずれていく</figcaption></figure>
 
@@ -203,7 +205,7 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 約10分歩かせたあとも、バッテリーの電圧は 8V 台でした。手元のバッテリーのラベルは「3500mAh 7.2V」で、商品ページの「2,500mAh 以上」より大きい容量が入っていました。
 
-## AI に聞いた手順は、公式と見比べる
+## AI に聞いた手順が間違っていたので要注意
 
 セットアップの途中、自分の AI エージェントに充電の手順をまとめてもらったところ、「組み立てる前に、拡張ボードにバッテリーだけをつないで、拡張ボードの差し込み口から充電する」という順番を提案されました。資料と見比べると、この順番は、そのとき確かめた販売店・公式の手順とは合っていませんでした（要確認）。リチウムイオン電池は、充電の制御がおかしいと発熱や発火のおそれがあります。そこで、電池や電源まわりは、販売店・公式のガイドに書いてある手順だけに従うことにしました。販売店のガイドで守るように書かれているのは、充電は電源スイッチを切ってから行うことと、充電器をつないだまま電源を入れたり動かしたりしないことです。
 
@@ -215,7 +217,7 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 ## おわりに
 
-キットの組み立てから、公式の学習済みモデルで実機を歩かせるところまで進めました。公式のモデルは、押されても踏ん張り、転んでも自分で起き上がることが多い一方で、起き上がれないときや、まっすぐ歩かせても右にずれていくこともありました。
+キットの組み立てから、公式の学習済みモデルで実機を歩かせるところまで進めました。公式のモデルは、押されても踏ん張る一方で、起き上がれないときや、まっすぐ歩かせても右にずれていくこともありました。
 
 組み立てでいちばん時間がかかったのは、首のサーボの向きの間違いでした。「手順どおりなのに合わない」ときに、サーボの角度の読み取り値を見て原因を見つけられたのは、よい経験になりました。
 
