@@ -135,12 +135,9 @@ App Lab の最初の設定画面（Board configuration）で、Next を押して
 
 ### つまずいた点：電池ホルダーのねじが効かない
 
-電池ホルダー（紫の3Dプリント部品）に基板を留めるねじ穴は2つありますが、そのうち1つが3Dプリントの印刷不良で欠けていました。公開されている公式の3Dモデルと見比べると、本来はこの位置にもねじ穴があります。3Dプリント部品の印刷品質は、あまり良くありませんでした。いまは結束バンドで基板のケースを胴体に巻き付けて留めています（暫定の対処）。
+電池ホルダー（紫の3Dプリント部品）に基板を留めるねじ穴は2つありますが、そのうち1つが3Dプリントの印刷不良で欠けていました。公開されている[公式の3Dモデル（電池ホルダーの STL。GitHub 上で3D表示できます）](https://github.com/LuwuDynamics/xgoduck_hardware/blob/master/structure/V5_AUDIO_VIDEO_/V5_AUDIO_VIDEO_BATTERY.stl)と見比べると、本来はこの位置にもねじ穴があります。3Dプリント部品の印刷品質は、あまり良くありませんでした。いまは結束バンドで基板のケースを胴体に巻き付けて留めています（暫定の対処）。
 
-<div class="photo-row cols-2">
-  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06-battery-holder.webp" alt="紫の電池ホルダーの左上。赤丸のねじ穴のまわりが印刷不良で欠け、糸のような樹脂が残っている" width="1200" height="900"><figcaption>届いた電池ホルダー。左上のねじ穴（赤丸）が印刷不良で欠けている</figcaption></figure>
-  <figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06b-battery-holder-official-model.webp" alt="公式の3Dモデルの電池ホルダーを、写真と同じ向きで描いた図。左上のねじ穴に赤丸" width="1200" height="900"><figcaption>公式の3Dモデル（本来の形）。左上にもねじ穴がある<br>出典：Luwu Dynamics <a href="https://github.com/LuwuDynamics/xgoduck_hardware">xgoduck_hardware</a> の V5_AUDIO_VIDEO_BATTERY.stl を描画し、赤丸を追記（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>）</figcaption></figure>
-</div>
+<figure><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/06-battery-holder.webp" alt="紫の電池ホルダーの左上。赤丸のねじ穴のまわりが印刷不良で欠け、糸のような樹脂が残っている" width="1200" height="900"><figcaption>届いた電池ホルダー。左上のねじ穴（赤丸）が印刷不良で欠けている</figcaption></figure>
 
 <figure class="portrait" style="max-width: 320px"><img src="/static/images/blog/xgoduck-assembly-official-policy-walking/07-zip-tie.webp" alt="白い基板ケースを結束バンドで胴体に巻き付けて留めたところ" width="1200" height="1600"><figcaption>結束バンドで留めた暫定の対処</figcaption></figure>
 
