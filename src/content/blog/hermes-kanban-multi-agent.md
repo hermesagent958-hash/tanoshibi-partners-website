@@ -122,7 +122,7 @@ Hermes Agent は、私が自分専用のAIエージェントとして使って�
 
 名簿の中身は Notion で管理しています。レビューの抜け穴が見つかるたびに、担当のページに観点を書き足していく運用です。
 
-<figure class="framed"><a href="/static/images/blog/hermes-kanban-multi-agent/reviewer-roster.webp" target="_blank" rel="noopener"><img src="/static/images/blog/hermes-kanban-multi-agent/reviewer-roster.webp" alt="Notion にある「レビュー担当」の一覧。名前、呼ぶ場面、必ず入れるとき、見ることの列があり、デザインマネージャー、品質管理、セキュリティ担当など8人が並ぶ" width="830" height="410" loading="lazy"></a><figcaption>レビュー担当の名簿（1行が1人）。一部の列は省き、灰色は伏せたところです（押すと大きく表示）</figcaption></figure>
+<figure class="framed"><a href="/static/images/blog/hermes-kanban-multi-agent/reviewer-roster.webp" target="_blank" rel="noopener"><img src="/static/images/blog/hermes-kanban-multi-agent/reviewer-roster.webp" alt="Notion にある「レビュー担当」の一覧。名前、呼ぶ場面、必ず入れるとき、見ることの列があり、デザインマネージャー、品質管理、セキュリティ担当など8人が並ぶ" width="830" height="410" loading="lazy"></a><figcaption>レビュー担当の名簿（1行が1人）（押すと大きく表示）</figcaption></figure>
 
 だれを呼ぶかは、司令塔がカードごとに2〜4人を目安に選びます。品質管理はいつも入れ、コードや公開、アカウントが関わる仕事ではセキュリティ担当を外しません。
 
