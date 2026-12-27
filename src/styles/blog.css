@@ -191,6 +191,13 @@
   font-size: 15px;
 }
 
+/* 全記事に共通の注（AI の使い方） */
+.post-note {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 @media (max-width: 720px) {
   .post-head,
   .post-body,
