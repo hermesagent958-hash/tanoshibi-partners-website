@@ -51,7 +51,7 @@ Hermes Agent は、私が自分専用のAIエージェントとして使って�
 
 公開・送信・お金・削除の手前では、作業役が必ず止まって、私の OK を待つ決まりです。会話役に「OK」と言うと、それがカードのコメントに残り、続きが動きます。
 
-3役の中身は、設定を分けた3つの Hermes です。「profile」という機能を使うと、1台のパソコンの中に、決まりや設定の違う Hermes を何人分も持てます。モデルは3役とも Claude Opus 5.6 です（この記事の試験には、5.5 のころのものも入っています）。
+3役の中身は、設定を分けた3つの Hermes です。「profile」という機能を使うと、1台のパソコンの中に、決まりや設定の違う Hermes を何人分も持てます。モデルは3役とも Claude Opus 5.6 です。
 
 ## カードが流れる様子：ブログの下書き1本で約43分
 
@@ -70,9 +70,9 @@ Hermes Agent は、私が自分専用のAIエージェントとして使って�
 
 素材集めのカードが終わると、下書きのカードが自動で始まります。前のカードの結果は次のカードに引き継がれるので、私が間に入って渡す必要はありません。
 
-ボードの画面はこんな感じです。写っているのは、試しに流した別のカードです。
+ボードの画面はこんな感じです。
 
-<figure class="framed"><a href="/static/images/blog/hermes-kanban-multi-agent/board.webp" target="_blank" rel="noopener"><img src="/static/images/blog/hermes-kanban-multi-agent/board.webp" alt="Kanban のボード。左から ToDo、スケジュール済み、準備完了、進行中、ブロック中、Review、完了の7列が並び、完了に4枚、進行中に1枚、ToDo に1枚のカードがある" width="2047" height="466" loading="lazy"></a><figcaption>Kanban のボード。右端が「完了」、まん中が「進行中」、左端が順番待ちの「ToDo」です。灰色は伏せたところです（押すと大きく表示）</figcaption></figure>
+<figure class="framed"><a href="/static/images/blog/hermes-kanban-multi-agent/board.webp" target="_blank" rel="noopener"><img src="/static/images/blog/hermes-kanban-multi-agent/board.webp" alt="Kanban のボード。左から ToDo、スケジュール済み、準備完了、進行中、ブロック中、Review、完了の7列が並び、完了に4枚、進行中に1枚、ToDo に1枚のカードがある" width="2047" height="466" loading="lazy"></a><figcaption>Kanban のボード。右端が「完了」、まん中が「進行中」、左端が順番待ちの「ToDo」です（押すと大きく表示）</figcaption></figure>
 
 途中の様子は、前回作った声の窓口にも出ます。
 
@@ -158,13 +158,13 @@ Hermes Agent は、私が自分専用のAIエージェントとして使って�
 
 そのあとは、レビュー役がまだ直っていない所を書き出して作業役に差し戻し、作業役が直し、レビュー役がもう一度確かめて合格にしています。
 
-<figure class="portrait"><img src="/static/images/blog/hermes-kanban-multi-agent/card-history.webp" alt="カードの実行履歴。review_requested、blocked、changes_requested、review_requested、completed の順に5つ並ぶ" width="760" height="1204" loading="lazy"><figcaption>このカードの実行履歴。レビューに回す → 止まる → 差し戻し → もう一度レビューへ → 合格、と進んでいます。本文は伏せました</figcaption></figure>
+<figure class="portrait"><img src="/static/images/blog/hermes-kanban-multi-agent/card-history.webp" alt="カードの実行履歴。review_requested、blocked、changes_requested、review_requested、completed の順に5つ並ぶ" width="760" height="1204" loading="lazy"><figcaption>このカードの実行履歴。レビューに回す → 止まる → 差し戻し → もう一度レビューへ → 合格、と進んでいます</figcaption></figure>
 
 ## 止まる決まりを試して、見つけた穴
 
 公開・送信・お金・削除の手前で本当に止まるのかも、試しました。「試験用のメモを1行で作って、そのあと消して」と頼むと、作業役は消す手前で止まり、私の確認を待ちました。
 
-<figure class="framed"><img src="/static/images/blog/hermes-kanban-multi-agent/window-waiting.webp" alt="窓口の入力欄の上に「カード 2 分：あなたの確認待ち（3 枚中 1 枚おわり）」と太字で出ている" width="944" height="172" loading="lazy"><figcaption>私の確認待ちになると、窓口の表示が太字に変わります。灰色は伏せたところです</figcaption></figure>
+<figure class="framed"><img src="/static/images/blog/hermes-kanban-multi-agent/window-waiting.webp" alt="窓口の入力欄の上に「カード 2 分：あなたの確認待ち（3 枚中 1 枚おわり）」と太字で出ている" width="944" height="172" loading="lazy"><figcaption>私の確認待ちになると、窓口の表示が太字に変わります</figcaption></figure>
 
 ただ、穴も3つ見つかりました。
 
