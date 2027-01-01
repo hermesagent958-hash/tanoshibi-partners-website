@@ -5,7 +5,7 @@ tags: ["AIエージェント", "Hermes Agent", "Kanban", "マルチエージェ�
 description: "Hermes Agent の Kanban で、司令塔・作業役・レビュー役の3役に仕事を回している運用記です。作ったきっかけ、カードが流れる順番、カード本文の例、レビューで止まって直った実例、判断専用AIに振り分けを任せて同じ日に外した失敗談を書きます。"
 draft: false
 image: "/static/images/blog/hermes-kanban-multi-agent/eyecatch.jpg"
-imageAlt: "司令塔が分け、作業役が作り、レビュー役が確かめる流れの図。レビュー役から作業役へ差し戻しの矢印がある"
+imageAlt: "手前の人が話しかけて仕事を頼み、向こうでロボット2体とずんだもんが輪になって相談している絵。文字は「頼むと、AI3人が相談して進める Hermes Agent の Kanban 運用記」"
 ---
 
 私は、AIエージェントに頼んだ仕事を、司令塔・作業役・レビュー役の3役で回しています。動かしているのは、Hermes Agent の Kanban（カンバン）です。
